@@ -13,6 +13,5 @@
 *.synctex.gz
 *.bcf-SAVE-ERROR
 *.bbl-SAVE-ERROR
-*.tex
-*.sty
-*.bib
+.sty
+.bib

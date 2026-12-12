@@ -1,0 +1,750 @@
+\lecture_date{Nov 2, 4, 2026}
+\chapter{Lecture 02}
+In this lecture we will prove \nameref{thm:fundamental-theorem-of-the-local-theory-of-curves}. Before doing so, we will precisely define what we mean by an \emph{orthogonal linear transformation} and prove some properties that will be needed in the proof.
+\section{Orthogonal linear transformation}
+\textbf{Notation.} For \( u, v \in \mathbb{R}^3 \),
+\[
+	\langle u, v \rangle \coloneq u \cdot v.
+\]
+\begin{definition}[Orthogonal linear transformation]\label{def:orthogonal-linear-transformation}
+	A linear transformation $\rho:\mathbb{R}^3\to\mathbb{R}^3$ is called \emph{orthogonal} if
+	\begin{equation}
+		\langle \rho(u),\rho(v)\rangle =\langle u,v\rangle
+		\label{eq:orthogonal-linear-transformation-1}
+	\end{equation}
+	for all $u,v\in\mathbb{R}^3$.
+\end{definition}
+In particular, we have
+\begin{equation}
+	\| \rho(u) \| = \|u\|.
+	\label{eq:rigid-motion-2}
+\end{equation}
+\begin{proposition}[Characterisation of orthogonal linear transformations]
+	Let \( A \) be the matrix representation of a linear transformation
+	\( \rho : \mathbb{R}^3 \to \mathbb{R}^3 \).
+	Then \( \rho \) is orthogonal if and only if
+	\begin{equation}
+		A^TA = AA^T = I_3.
+		\label{eq:charactersiation-of-orthogonal-linear-transformation-1}
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	(\( \Leftarrow \))
+	Suppose that \( A^TA = AA^T = I_3 \).
+	Then, for all \( u,v \in \mathbb{R}^3 \),
+	\begin{equation}
+		\langle Au, Av \rangle = (Au)^T Av = u^T A^T A v = u^T I_3 v = \langle u,v \rangle
+		\label{eq:orthogonal-linear-transformation-3}
+	\end{equation}
+	(\( \Rightarrow \))
+	Conversely, suppose that \( \rho \) is orthogonal.
+	Then, for all \( u,v \in \mathbb{R}^3 \),
+	\begin{align}
+		         & \langle Au, Av \rangle = \langle u,v \rangle\notag \\
+		\implies & u^T A^T A v = u^T v\notag                          \\
+		\implies & u^T(A^TA-I_3)v=0,
+		.\end{align}
+	for all \( u,v \in \mathbb{R}^3 \).
+
+	Taking \( u=e_i \) and \( v=e_j \), where
+	\( \{e_1,e_2,e_3\} \) is the standard basis of
+	\( \mathbb{R}^3 \), we obtain
+	\[
+		e_i^T(A^TA-I_3)e_j=0
+	\]
+	for every \( i,j \in \{1,2,3\} \).
+
+	Hence every entry of \( A^TA-I_3 \) is zero, so
+	\[
+		A^TA=I_3.
+	\]
+	Now,
+	\begin{equation}
+		\det(A^T A) = \det(I_3) = 1 \implies \det(A^2) = 1 \implies \det(A) = \pm 1.
+		\label{eq:orthogonal-linear-transformation-2}
+	\end{equation}
+	Thus \( A \) is invertible, it follows that
+	\( A^{-1}=A^T \), implying
+	\[
+		AA^T=AA^{-1}=I_3
+	\]
+	which completes the proof.
+\end{proof}
+\begin{corollary}
+	If \( \rho : \mathbb{R}^3 \to \mathbb{R}^3 \) is an orthogonal linear transformation, and \( A \) is the matrix representation of it, then
+	\begin{equation}
+		\det(A) = \pm 1
+		\label{eq:orthogonal-linear-transformation-4}
+	\end{equation}
+\end{corollary}
+
+\begin{definition}[Rotation]\label{def:orthogonal-linear-transformation-1}
+	An orthogonal linear transformation of determinant $+1$ is often called a \emph{rotation}.
+\end{definition}
+
+\begin{proposition}
+	Let \( \rho: \mathbb{R}^3 \to \mathbb{R}^3 \) be a rotation. Then
+	\begin{equation}
+		\rho(u \wedge v) = \rho(u) \wedge \rho(v)
+		\label{eq:rigid-motions-and-their-invariants-1}
+	\end{equation}
+	for all \( u, v \in \mathbb{R}^3 \).
+\end{proposition}
+
+\begin{proof}
+	Recall from \cite[12]{doCarmo} that wedge product \( u \wedge v \), where \( u, v \in \mathbb{R}^3 \), is characterised by the equation
+	\begin{equation}
+		(u \wedge v) \cdot w = \det(u, v, w) \qquad \forall w \in \mathbb{R}^3.
+		\label{eq:rigid-motion-1}
+	\end{equation}
+
+	Let \( u, v \in \mathbb{R}^3 \). Then for any \( w \in \mathbb{R}^3 \)
+	\begin{align}
+		\langle \rho(u)\wedge\rho(v),\rho(w)\rangle \notag
+		 & =\det(\rho(u),\rho(v),\rho(w)) \notag \\
+		 & =\det\rho\,\det(u,v,w)\notag          \\
+		 & =(+1)\det(u,v,w)\notag                \\
+		 & =\det(u,v,w).
+		\label{eq:rotation-determinant}
+	\end{align}
+	On the other hand,
+	\begin{align}
+		\langle \rho(u\wedge v),\rho(w)\rangle & =\langle u\wedge v,w\rangle \qquad (\text{By \ref{eq:orthogonal-linear-transformation-1}})\notag \\
+		                                       & =\det(u,v,w).
+		\label{eq:rotation-inner-product-cross}
+	\end{align}
+	Thus, the two vectors $\rho(u)\wedge\rho(v)$ and $\rho(u\wedge v)$ have the same inner product with every vector $\rho(w)$. Since $\rho$ is surjective, they have the same inner product with every vector in $\mathbb{R}^3$, proving \autoref{eq:rigid-motions-and-their-invariants-1}.
+\end{proof}
+
+\begin{definition}[Rigid motion]\label{def:rigid-motion}
+	Let $M:\mathbb{R}^3\to\mathbb{R}^3$ be given by
+	\[
+		M(x)=\rho(x)+c,
+	\]
+	where $\rho$ is an orthogonal linear transformation of determinant $+1$ (aka. a rotation) and $c\in\mathbb{R}^3$ is constant. Such a transformation is called an \emph{orientation-preserving rigid motion}.
+\end{definition}
+\section{Proof of the fundamental theorem}
+
+\begin{proof}[Proof of the uniqueness part of \nameref{thm:fundamental-theorem-of-the-local-theory-of-curves}]
+	\label{proof:uniqueness-of-fundamental-theorem}
+	\leavevmode\par
+	We shall first prove that the rigid motion \( M : \mathbb{R}^3 \to \mathbb{R}^3 \) preserves arc length, curvature, and torsion.
+
+	\textbf{Arc length.}
+
+	First take any regular parametrised curve $\gamma:J\to\mathbb{R}^3$ with parameter $t$, and put
+	\begin{equation}
+		\widehat{\gamma}(t)=M(\gamma(t))=\rho(\gamma(t))+c.
+		\label{eq:rigid-motion-curve}
+	\end{equation}
+	Since $\rho$ is linear and $c$ is constant,
+	\[
+		\frac{d\widehat{\gamma}}{dt}
+		=\rho\left(\frac{d\gamma}{dt}\right).
+	\]
+	Then by \autoref{eq:rigid-motion-2}, one has
+	\begin{equation}
+		\left\lVert\frac{d\widehat{\gamma}}{dt}\right\rVert
+		=\left\lVert\frac{d\gamma}{dt}\right\rVert.
+		\label{eq:rigid-motion-speed}
+	\end{equation}
+	Integrating over any $[a,b]\subset J$, one has
+	\begin{equation}
+		\int_a^b\left\lVert \frac{d\widehat{\gamma}}{dt}\right\rVert \,dt
+		=\int_a^b\left\lVert\frac{d\gamma}{dt}\right\rVert\,dt.
+		\label{eq:rigid-motion-arc-length}
+	\end{equation}
+	Moreover, if we choose the same base parameter $t_0$, the arc-length functions agree:
+	\begin{equation}
+		\widehat{s}(t)
+		=\int_{t_0}^{t}\left\lVert\frac{d\widehat{\gamma}}{du}\right\rVert\,du
+		=\int_{t_0}^{t}\left\lVert\frac{d\gamma}{du}\right\rVert\,du
+		=s(t).
+		\label{eq:arc-length-functions-agree}
+	\end{equation}
+	Now, since the curves are regular,
+	\begin{equation}
+		s'(t)=\|\gamma'(t)\|>0,
+		\label{eq:arc-length-positive-derivative}
+	\end{equation}
+	so that $s(t)$ has inverse $t=t(s)$, where, by an abuse of notation, \( t \) also denotes the inverse function \( s^{-1} \) of \( s \). Because $\widehat{s}(t)$ is the same function as $s(t)$, their inverses also agree:
+	\begin{equation}
+		\widehat{t}(s)=t(s).
+		\label{eq:inverse-arc-length-functions}
+	\end{equation}
+	Now, define the arc-length parametrisations by
+	\begin{equation}
+		\Gamma(s)=\gamma\circ t(s)=\gamma(t(s)),\qquad
+		\widehat{\Gamma}(s)=\widehat{\gamma}(\widehat{t}(s)).
+		\label{eq:arc-length-parametrisations}
+	\end{equation}
+	Then,
+	\begin{align*}
+		\widehat{\Gamma}(s)
+		 & =\widehat{\gamma}(\widehat{t}(s))                \\
+		 & =\widehat{\gamma}(t(s))
+		; [\text{By \ref{eq:inverse-arc-length-functions}}] \\
+		 & =M(\gamma(t(s)))
+		; [\text{By \ref{eq:rigid-motion-curve}}]           \\
+		 & =M(\Gamma(s))
+		; [\text{By \ref{eq:arc-length-parametrisations}}].
+	\end{align*}
+	If we abuse notation and reuse the symbols $\gamma,\widehat{\gamma}$ for their arc-length parametrisations instead of $\Gamma$ and $\widehat{\Gamma}$, we have
+	\begin{equation}
+		\widehat{\gamma}(s)=M(\gamma(s)).
+		\label{eq:rigid-motion-arc-parametrisation}
+	\end{equation}
+	Now, we check curvature and torsion invariance using unit-speed/arc-length parametrisations.
+
+	\textbf{Curvature.}
+
+	Taking the derivative of \autoref{eq:rigid-motion-arc-parametrisation},
+	\begin{equation}
+		\widehat{\gamma}'(s)=\rho(\gamma'(s)).
+		\label{eq:rigid-motion-first-derivative}
+	\end{equation}
+	$\gamma(s)$ is of unit speed, i.e., $|\gamma'(s)|=1$. In other words, $\gamma'(s)$ is a vector of unit length so that the rotated vector $\rho(\gamma'(s))=\widehat{\gamma}'(s)$ will also be of unit length, i.e., $\widehat{\gamma}(s)$ is also of unit speed.
+
+	Differentiating \autoref{eq:rigid-motion-first-derivative} once more,
+	\begin{equation}
+		\widehat{\gamma}''(s)=\rho(\gamma''(s)).
+		\label{eq:rigid-motion-second-derivative}
+	\end{equation}
+	Therefore,
+	\begin{align}
+		k_{\widehat{\gamma}}(s)
+		 & =\|\widehat{\gamma}''(s)\|\notag                         \\
+		 & =\|\rho(\gamma''(s))\|
+		; [\text{By \ref{eq:rigid-motion-second-derivative}}]\notag \\
+		 & =\|\gamma''(s)\|
+		; [\text{By \ref{eq:rigid-motion-2}}]\notag                 \\
+		 & =k_\gamma(s).
+		\label{eq:curvature-invariance}
+	\end{align}
+
+	\textbf{The Frenet frame.}
+
+	Assume $k_\gamma>0$. The tangent vectors satisfy (we're using \( \{T,N,B\} \) \( \{ \widehat{T}, \widehat{N}, \widehat{B} \} \) as Frenet frame for the curves \( \gamma \) and \( \widehat{\gamma} \), respectively).
+	\begin{align}
+		\widehat{T}(s)
+		 & =\widehat{\gamma}'(s)
+		=\rho(\gamma'(s)); [\text{By \ref{eq:rigid-motion-first-derivative}}]\notag \\
+		 & =\rho(T(s)).
+		\label{eq:tangent-invariance}
+	\end{align}
+	Using curvature invariance \autoref{eq:curvature-invariance},
+	\begin{align}
+		\widehat{N}(s)
+		 & =\frac{\widehat{\gamma}''(s)}{k_{\widehat{\gamma}}(s)}
+		=\frac{\rho(\gamma''(s))}{k_\gamma(s)}
+		 &                                                        & [\text{Using (\ref{eq:rigid-motion-second-derivative}) and (\ref{eq:curvature-invariance}})]\notag \\
+		 & =\rho\left(\frac{\gamma''(s)}{k_\gamma(s)}\right)
+		=\rho(N(s)).
+		\label{eq:normal-invariance}
+	\end{align}
+	Finally,
+	\begin{align}
+		\widehat{B}(s)
+		 & =\widehat{T}(s)\wedge\widehat{N}(s)\notag                                                                                \\
+		 & =\rho(T(s))\wedge\rho(N(s))
+		 &                                           & [\text{By \ref{eq:tangent-invariance} and \ref{eq:normal-invariance}}]\notag \\
+		 & =\rho(T(s)\wedge N(s))
+		 &                                           & [\text{By \ref{eq:rigid-motion-2}}]\notag                                    \\
+		 & =\rho(B(s)).
+		\label{eq:binormal-invariance}
+	\end{align}
+	Thus, we have
+	\begin{equation}
+		\boxed{
+			\begin{aligned}
+				\widehat{T}(s) & =\rho(T(s)), \\
+				\widehat{N}(s) & =\rho(N(s)), \\
+				\widehat{B}(s) & =\rho(B(s)).
+			\end{aligned}}
+		\label{eq:frenet-frame-invariance}
+	\end{equation}
+
+	\textbf{Torsion.}
+
+	Differentiate the last of the boxed set of equations given by \autoref{eq:frenet-frame-invariance}:
+	\begin{equation}
+		\widehat{B}'(s)=\rho(B'(s)).
+		\label{eq:binormal-derivative-invariance}
+	\end{equation}
+	Since $B'(s)=\tau_\gamma(s)N(s)$, one has
+	\begin{align}
+		\widehat{B}'(s)
+		 & =\rho(\tau_\gamma(s)N(s))\notag                                                                      \\
+		 & =\tau_\gamma(s)\rho(N(s))\notag                                                                      \\
+		 & =\tau_\gamma(s)\widehat{N}(s), \qquad [\text{By the second of \autoref{eq:frenet-frame-invariance}}]
+		\label{eq:binormal-derivative-torsion}
+	\end{align}
+	But torsion of $\widehat{\gamma}(s)$ is defined by
+	\begin{equation}
+		\widehat{B}'(s)=\tau_{\widehat{\gamma}}(s)\widehat{N}(s).
+		\label{eq:transformed-torsion-definition}
+	\end{equation}
+	Comparing \autoref{eq:binormal-derivative-torsion} and \autoref{eq:transformed-torsion-definition}, one gets
+	\begin{equation}
+		\tau_\gamma(s)=\tau_{\widehat{\gamma}}(s).
+		\label{eq:torsion-invariance}
+	\end{equation}
+
+	\textbf{Align the initial points and Frenet frames.}
+
+	Now, let $\alpha,\bar\alpha:I\to\mathbb{R}^3$ be two arc-parametrised curves having the same curvature and torsion:
+	\begin{equation}\label{eq:same-curvature-torsion}
+		k_{\alpha}(s)=k_{\bar\alpha}(s)=k(s)>0,\qquad\tau_{\alpha}(s)=\tau_{\bar\alpha}(s)=\tau(s).
+	\end{equation}
+	Fix $s_0\in I$. Write their initial Frenet frames as $\{T_0,N_0,B_0\}$ and $\{\bar T_0,\bar N_0,\bar B_0\}$. We first justify that a rotation can carry the second frame to the first.
+	Form the matrices whose columns are these vectors:
+	\begin{equation}\label{eq:initial-frenet-frame-matrices}
+		F_0=[T_0\ N_0\ B_0],\qquad\bar F_0=[\bar T_0\ \bar N_0\ \bar B_0].
+	\end{equation}
+	at the fixed parameter value $s_0$,
+	\begin{equation}\label{eq:initial-frenet-vectors}
+		T_0=T(s_0)=\begin{bmatrix}T_1\\T_2\\T_3\end{bmatrix},\quad     N_0=N(s_0)=\begin{bmatrix}N_1\\N_2\\N_3\end{bmatrix},\quad B_0=B(s_0)=\begin{bmatrix}B_1\\B_2\\B_3\end{bmatrix}.
+	\end{equation}
+	\underline{An interlude (On orientation of an ordered basis).}
+
+	Two ordered bases $(a,b,c)$ and $(a',b',c')$ of $\mathbb{R}^3$ have the same orientations if the change of basis matrix from $(a,b,c)$ to $(a',b',c')$ has positive determinant.
+
+	We have $F_0=[T_0\ N_0\ B_0]$ and the standard coordinate frame $\mathcal{E}=[e_1,e_2,e_3]$.
+
+	\textbf{Express the Frenet vectors in the standard basis.}
+
+	\begin{equation}\label{eq:frenet-vectors-standard-basis}
+		T_0=\sum_{i=1}^3T_ie_i,\qquad N_0=\sum_{i=1}^3N_ie_i,\qquad B_0=\sum_{i=1}^3B_ie_i.
+	\end{equation}
+	Then
+	\begin{equation}\label{eq:frenet-frame-standard-matrix}
+		F_0=\begin{bmatrix}T_1&N_1&B_1\\T_2&N_2&B_2\\T_3&N_3&B_3\end{bmatrix},
+	\end{equation}
+	so that the columns of $F_0$ are the standard coordinates of the Frenet basis vectors.
+
+	Now, take $v\in\mathbb{R}^3$, and suppose
+
+	\begin{equation}
+		v=x_1T_0+x_2N_0+x_3B_0.
+		\label{eq:proof-of-the-fundamental-theorem-1}
+	\end{equation}
+
+	Its Frenet coordinates are
+	\begin{equation}\label{eq:frenet-vector-coordinates}
+		[v]_{F_0}=\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}.
+	\end{equation}
+	Then
+	\begin{align*}
+		v & =x_1(T_1e_1+T_2e_2+T_3e_3)+x_2(N_1e_1+N_2e_2+N_3e_3)                                                                                                   \\
+		  & \quad+x_3(B_1e_1+B_2e_2+B_3e_3)\qquad[\text{substituting (\ref{eq:frenet-vectors-standard-basis}) into (\ref{eq:proof-of-the-fundamental-theorem-1})}] \\
+		  & =(x_1T_1+x_2N_1+x_3B_1)e_1+(x_1T_2+x_2N_2+x_3B_2)e_2                                                                                                   \\
+		  & \quad+(x_1T_3+x_2N_3+x_3B_3)e_3.
+	\end{align*}
+	So that
+	\begin{align*}
+		[v]_{\mathcal{E}} & =\begin{bmatrix}x_1T_1+x_2N_1+x_3B_1\\x_1T_2+x_2N_2+x_3B_2\\x_1T_3+x_2N_3+x_3B_3\end{bmatrix}               \\
+		                  & =\begin{bmatrix}T_1&N_1&B_1\\T_2&N_2&B_2\\T_3&N_3&B_3\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix} \\
+		                  & =F_0[v]_{F_0}.
+	\end{align*}
+	Therefore,
+	\begin{equation}\label{eq:frenet-change-of-basis}
+		[v]_{\mathcal{E}}=F_0[v]_{F_0}.
+	\end{equation}
+	In other words, $F_0$ takes coordinates relative to $F_0$ to coordinates relative to $\mathcal{E}$.
+
+	\textbf{The Frenet frame is orthonormal.}
+
+	$\|T_0\| = \|N_0\| = \|B_0\| = 1$ and $\langle T_0,N_0\rangle=\langle T_0,B_0\rangle=\langle N_0,B_0\rangle=0$.
+	\begin{align}
+		\therefore\quad F_0^TF_0 & =\begin{bmatrix}T_1&T_2&T_3\\N_1&N_2&N_3\\B_1&B_2&B_3\end{bmatrix}\begin{bmatrix}T_1&N_1&B_1\\T_2&N_2&B_2\\T_3&N_3&B_3\end{bmatrix}\nonumber                                                                    \\
+		                         & =\begin{bmatrix}\|T_0\|^2&\langle T_0,N_0\rangle&\langle T_0,B_0\rangle\\\langle N_0,T_0\rangle&\|N_0\|^2&\langle N_0,B_0\rangle\\\langle B_0,T_0\rangle&\langle B_0,N_0\rangle&\|B_0\|^2\end{bmatrix}\nonumber \\
+		                         & =I_3.\label{eq:frenet-frame-orthogonality}
+	\end{align}
+	Now, calculate $\det F_0=\det(T_0,N_0,B_0)=\langle T_0\wedge N_0,B_0\rangle=\langle B_0,B_0\rangle=1>0$.
+
+	Therefore, $F_0$ has the same orientation as that of $\mathcal{E}$.
+
+	Similarly, for $\bar F_0$, $\bar F_0\bar F_0^T=\bar F_0^T\bar F_0=I_3$, with $\det\bar F_0=1$.
+
+	Define $\rho$ to have matrix form
+	\begin{equation}\label{eq:aligning-rotation-matrix}
+		R=F_0\bar F_0^T.
+	\end{equation}
+	Then
+	\[
+		R^TR=\bar F_0F_0^TF_0\bar F_0^T=\bar F_0\bar F_0^T=I_3,
+	\]
+	and $\det R=\det F_0\det\bar F_0^T=1$.
+	Thus $\rho$ is a rotation. Moreover, from \autoref{eq:aligning-rotation-matrix}, one has
+	\begin{align}
+		R(\bar F_0^T)^{-1} & =F_0\implies R(\bar F_0^{-1})^T=F_0\nonumber                                       \\
+		                   & \implies R(\bar F_0^T)^T=F_0\implies R\bar F_0=F_0.\label{eq:rotated-frame-matrix}
+	\end{align}
+	which says precisely that
+	\begin{equation}\label{eq:aligned-initial-frenet-frame}
+		\boxed{\begin{aligned}
+				\rho(\bar T_0) & =T_0, \\
+				\rho(\bar N_0) & =N_0, \\
+				\rho(\bar B_0) & =B_0.
+			\end{aligned}}
+	\end{equation}
+
+	The points $p$ and $\bar p$ are the initial points. In our case, for the fixed rotation $\rho$, $M:\mathbb{R}^3\to\mathbb{R}^3$ is the unique orientation-preserving rigid motion with rotational part $\rho$ satisfying $M(\bar p)=p$ (see \autoref{rmk:proof-of-the-fundamental-theorem-1}), which translates to
+
+	\begin{equation}\label{eq:motion-maps-initial-curve-point}
+		M(\bar\alpha(s_0))=\alpha(s_0).
+	\end{equation}
+
+	Now, introduce
+	\begin{equation}\label{eq:aligned-curve-beta}
+		\beta(s)=M(\bar\alpha(s)).
+	\end{equation}
+	By the invariance results proved earlier, the arc parametrised curve $\beta(s)$ has curvature $k(s)$ and torsion $\tau(s)$. Denote its Frenet frame by $\{\widetilde T(s),\widetilde N(s),\widetilde B(s)\}$. Now, rewrite \autoref{eq:aligned-curve-beta} as
+	\[
+		\beta(s)=\rho(\bar\alpha(s))+c,\qquad\text{where $c$ is a constant}.
+	\]
+	Then
+	\begin{equation}\label{eq:beta-first-derivative}
+		\beta'(s)=\rho(\bar\alpha'(s)).
+	\end{equation}
+	\begin{equation}\label{eq:beta-tangent}
+		\implies\widetilde T(s)=\rho(\bar T(s)).
+	\end{equation}
+	But we already know that (By \autoref{eq:aligned-initial-frenet-frame})
+	\begin{equation}\label{eq:initial-tangent-under-rotation}
+		\rho(\bar T(s_0))=T(s_0).
+	\end{equation}
+	And taking $s=s_0$ in \autoref{eq:beta-tangent}, one has
+	\begin{equation}\label{eq:beta-initial-tangent}
+		\widetilde T(s_0)=\rho(\bar T(s_0)).
+	\end{equation}
+	Combining the previous two equations, one obtains
+	\begin{equation}\label{eq:aligned-tangent-s0}
+		\widetilde T(s_0)=T(s_0).
+	\end{equation}
+	Now, differentiating \autoref{eq:beta-first-derivative} once again,
+	\begin{equation}\label{eq:beta-second-derivative}
+		\beta''(s)=\rho(\bar\alpha''(s)).
+	\end{equation}
+	Orthogonality of $\rho$ yields
+	\begin{equation}\label{eq:beta-second-derivative-norm}
+		\|\beta''(s)\|=\|\rho(\bar\alpha''(s))\|=\|\bar\alpha''(s)\|=k(s)>0.
+	\end{equation}
+	Therefore,
+	\begin{align*}
+		\widetilde N(s_0) & =\frac{\beta''(s_0)}{\|\beta''(s_0)\|}                                                                                                       \\
+		                  & =\frac{\rho(\bar\alpha''(s_0))}{k(s_0)}\qquad[\text{using \autoref{eq:beta-second-derivative} and \autoref{eq:beta-second-derivative-norm}}] \\
+		                  & =\rho\left(\frac{\bar\alpha''(s_0)}{k(s_0)}\right)                                                                                           \\
+		                  & =\rho(\bar N(s_0))=N(s_0)\qquad[\text{By \autoref{eq:aligned-initial-frenet-frame}}].
+	\end{align*}
+	\begin{equation}\label{eq:aligned-normal-s0}
+		\widetilde N(s_0)=N(s_0).
+	\end{equation}
+	Now, using \autoref{eq:aligned-tangent-s0} and \autoref{eq:aligned-normal-s0}, one obtains the following:
+	\begin{equation}\label{eq:aligned-binormal-s0}
+		\widetilde B(s_0)=\widetilde T(s_0)\wedge\widetilde N(s_0)=T(s_0)\wedge N(s_0)=B(s_0).
+	\end{equation}
+	Recall our rigid motion expression $M(x)=\rho(x)+c$ with $c=p-\rho(\bar p)$, where $p=\alpha(s_0)$ and $\bar p=\bar\alpha(s_0)$, so that
+	\begin{equation}\label{eq:aligning-translation-constant}
+		c=\alpha(s_0)-\rho(\bar\alpha(s_0)).
+	\end{equation}
+	Consequently,
+	\begin{align*}
+		\beta(s_0) & =\rho(\bar\alpha(s_0))+c                                                                                                \\
+		           & =\rho(\bar\alpha(s_0))+\alpha(s_0)-\rho(\bar\alpha(s_0))\qquad[\text{using \autoref{eq:aligning-translation-constant}}] \\
+		           & =\alpha(s_0).
+	\end{align*}
+	\begin{equation}\label{eq:aligned-curve-initial-point}
+		\beta(s_0)=\alpha(s_0).
+	\end{equation}
+	\textbf{Prove that the aligned frames agree everywhere.}
+
+	The Frenet frames of $\alpha$ and $\beta$ satisfy the Frenet equations with the same coefficients $k,\tau$:
+	\begin{equation}\label{eq:two-frenet-systems}
+		\begin{aligned}
+			T' & =kN,         & \widetilde T' & =k\widetilde N,                   \\
+			N' & =-kT-\tau B, & \widetilde N' & =-k\widetilde T-\tau\widetilde B, \\
+			B' & =\tau N,     & \widetilde B' & =\tau\widetilde N.
+		\end{aligned}
+	\end{equation}
+	Define the vector differences
+	\begin{equation}\label{eq:frenet-vector-differences}
+		\mathcal U=T-\widetilde T,\qquad\mathcal V=N-\widetilde N,\qquad\mathcal W=B-\widetilde B.
+	\end{equation}
+	Then, subtracting the Frenet equations in \autoref{eq:two-frenet-systems} yields
+	\begin{equation}\label{eq:frenet-difference-subtracted}
+		\begin{aligned}
+			(T-\widetilde T)' & =T'-\widetilde T'=k(N-\widetilde N),                       \\
+			(N-\widetilde N)' & =N'-\widetilde N'=-k(T-\widetilde T)-\tau(B-\widetilde B), \\
+			(B-\widetilde B)' & =B'-\widetilde B'=\tau(N-\widetilde N).
+		\end{aligned}
+	\end{equation}
+	Now, the above set of equations can be cast into the following form using $\mathcal U,\mathcal V,\mathcal W$ and their derivatives:
+	\begin{equation}\label{eq:frenet-difference-system}
+		\mathcal U'=k\mathcal V,\qquad\mathcal V'=-k\mathcal U-\tau\mathcal W,\qquad\mathcal W'=\tau\mathcal V.
+	\end{equation}
+	Now, consider the nonnegative function
+	\[
+		E(s)=\frac12\left(\|\mathcal U(s)\|^2+\|\mathcal V(s)\|^2+\|\mathcal W(s)\|^2\right).
+	\]
+	Now, for the differentiable vector valued function $\mathcal U(s)$,
+	\begin{equation}\label{eq:vector-norm-derivative}
+		\frac{d}{ds}\|\mathcal U(s)\|^2=\frac{d}{ds}\langle\mathcal U,\mathcal U\rangle=2\langle\mathcal U,\mathcal U'\rangle.
+	\end{equation}
+	Applying this identity to all 3 terms and adding them,
+	\begin{equation}\label{eq:energy-derivative}
+		\frac{d}{ds}\left(\frac12\left(\|\mathcal U(s)\|^2+\|\mathcal V(s)\|^2+\|\mathcal W(s)\|^2\right)\right)=\langle\mathcal U,\mathcal U'\rangle+\langle\mathcal V,\mathcal V'\rangle+\langle\mathcal W,\mathcal W'\rangle.
+	\end{equation}
+	Substituting \autoref{eq:frenet-difference-system} in \autoref{eq:energy-derivative}, one obtains,
+	\begin{align*}
+		E'(s) & =\langle\mathcal U,k\mathcal V\rangle+\langle\mathcal V,-k\mathcal U-\tau\mathcal W\rangle+\langle\mathcal W,\tau\mathcal V\rangle                         \\
+		      & =k\langle\mathcal U,\mathcal V\rangle-k\langle\mathcal V,\mathcal U\rangle-\tau\langle\mathcal V,\mathcal W\rangle+\tau\langle\mathcal W,\mathcal V\rangle \\
+		      & =0.
+	\end{align*}
+	Hence, $E(s)$ is constant on the interval $I$.
+
+	Now, using \autoref{eq:frenet-vector-differences}, one has
+	\begin{equation}\label{eq:frenet-differences-at-s0}
+		\begin{aligned}
+			\mathcal U(s_0)                       & =T(s_0)-\widetilde T(s_0)=0\quad[\text{using \autoref{eq:aligned-tangent-s0}}], \\
+			\text{Similarly,}\quad\mathcal V(s_0) & =\mathcal W(s_0)=0.
+		\end{aligned}
+	\end{equation}
+	From \autoref{eq:frenet-differences-at-s0}, one has,
+	\begin{equation}\label{eq:energy-initial-zero}
+		E(s_0)=0.
+	\end{equation}
+	But $E'(s)=0\implies E(s)=0$ for every $s\in I$.
+	\begin{equation}\label{eq:energy-identically-zero}
+		E(s)=0\quad\text{for every }s\in I.
+	\end{equation}
+	But each summand in
+	\[
+		E(s)=\frac12\left(\|\mathcal U(s)\|^2+\|\mathcal V(s)\|^2+\|\mathcal W(s)\|^2\right)
+	\]
+	is nonnegative. Their sum vanish implies that each summand vanishes; thus,
+	\begin{equation}\label{eq:aligned-frames-everywhere}
+		\begin{aligned}
+			\mathcal U(s)               & =T(s)-\widetilde T(s)=0\implies T(s)=\widetilde T(s),            \\
+			\text{Similarly,}\quad N(s) & =\widetilde N(s),\quad B(s)=\widetilde B(s),\quad\forall s\in I.
+		\end{aligned}
+	\end{equation}
+	\textbf{Prove that the aligned curves agree, then undo the rigid motion.}
+
+	We know that $\alpha'(s)=T(s)$ and $\beta'(s)=\widetilde T(s)$.
+	Then by \autoref{eq:aligned-frames-everywhere}, $(\alpha-\beta)'=0$.
+	Therefore, $\alpha-\beta$ is constant. Using \autoref{eq:aligned-curve-initial-point}, one obtains
+	\[
+		\alpha(s)-\beta(s)=\alpha(s_0)-\beta(s_0)=0.
+	\]
+	Hence,
+	\begin{equation}\label{eq:aligned-curves-agree}
+		\alpha(s)=\beta(s),\qquad\forall s\in I.
+	\end{equation}
+	But recall \autoref{eq:aligned-curve-beta} that $\beta=M\circ\bar\alpha$.
+	\begin{equation}\label{eq:curves-related-by-motion}
+		\beta=M\circ\bar\alpha\implies\alpha=M\circ\bar\alpha\qquad[\text{using \autoref{eq:aligned-curves-agree}}].
+	\end{equation}
+	Consequently,
+	\begin{equation}\label{eq:inverse-motion-relation}
+		\bar\alpha=M^{-1}\circ\alpha.
+	\end{equation}
+	We've seen $\alpha(s)=\beta(s)=\rho(\bar\alpha(s))+c$.
+	Then
+	\begin{equation}\label{eq:undo-rigid-motion}
+		\alpha(s)-c=\rho(\bar\alpha(s)).
+	\end{equation}
+	Since $\rho$ is a rotation, it is invertible. Apply $\rho^{-1}$ on both sides of \autoref{eq:undo-rigid-motion}.
+	\begin{equation}\label{eq:undo-rotation}
+		\rho^{-1}(\alpha(s)-c)=\rho^{-1}(\rho(\bar\alpha(s)))=\bar\alpha(s).
+	\end{equation}
+	Finally, $\rho^{-1}$ is linear so that
+	\begin{equation}\label{eq:undo-rotation-linearity}
+		\rho^{-1}(\alpha(s)-c)=\rho^{-1}(\alpha(s))-\rho^{-1}(c).
+	\end{equation}
+	Comparing \autoref{eq:undo-rotation} and \autoref{eq:undo-rotation-linearity}, one obtains,
+	\begin{equation}\label{eq:curves-related-by-inverse-motion}
+		\bar\alpha(s)=\rho^{-1}(\alpha(s))-\rho^{-1}(c).
+	\end{equation}
+	\autoref{eq:inverse-motion-relation} reveals the fact that the two curves $\alpha$ and $\bar\alpha$ are related by a rigid motion.
+\end{proof}
+
+\begin{remark}\label{rmk:proof-of-the-fundamental-theorem-1}
+	Let $\bar p$ and $p$ be the initial points of the two curves \( \alpha, \overline{\alpha} \), and fix a rotation $\rho$. We wish to construct the unique orientation-preserving rigid motion $M:\mathbb{R}^3\to\mathbb{R}^3$ with rotational part $\rho$ such that $M(\bar p)=p$.
+
+	Rotating in $\mathbb{R}^3$ about $\bar p\in\mathbb{R}^3$ is given by
+	\begin{equation}\label{eq:rotation-about-initial-point}
+		R_{\bar p}(x)=\bar p+\rho(x-\bar p)\footnote{Aside: $R_{\bar p}(\bar p)=\bar p$ as rotation about $\bar p$ keeps the vector $\bar p$ fixed. But $\rho(\bar p)$ is the rotated vector after one rotates the vector $\bar p$ about the origin and hence $\rho(\bar p)\ne\bar p$. But indeed, $\rho(0)=0$.}.
+	\end{equation}
+
+	To understand this more explicitly, consider the following picture:
+
+	\begin{center}
+
+		\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+
+		\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+			%uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+
+			%Curve Lines [id:da7106512009078948] 
+			\draw    (463.18,125.84) .. controls (473.18,109.34) and (524.68,112.34) .. (527.68,131.34) ;
+			%Straight Lines [id:da9316587808555697] 
+			\draw [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=0.24 ][line width=0.75]    (318.17,220.67) -- (519.26,222.08) ;
+			%Straight Lines [id:da08140891200501721] 
+			\draw [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=0.24 ][line width=0.75]    (318.26,51.37) -- (318.17,220.67) ;
+			%Straight Lines [id:da2806364452822707] 
+			\draw [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=0.24 ][line width=0.75]    (241.26,280.71) -- (318.17,220.67) ;
+			%Straight Lines [id:da2351973114182092] 
+			\draw [line width=0.75]    (318.17,220.67) -- (493.54,115.78) ;
+			\draw [shift={(495.26,114.76)}, rotate = 149.12] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-1.97) .. controls (4.17,-0.84) and (1.99,-0.18) .. (0,0) .. controls (1.99,0.18) and (4.17,0.84) .. (6.56,1.97)   ;
+			%Straight Lines [id:da6190353216647426] 
+			\draw [line width=0.75]    (318.17,220.67) -- (433.62,87.8) ;
+			\draw [shift={(434.93,86.29)}, rotate = 130.99] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-1.97) .. controls (4.17,-0.84) and (1.99,-0.18) .. (0,0) .. controls (1.99,0.18) and (4.17,0.84) .. (6.56,1.97)   ;
+			%Straight Lines [id:da11049449020722468] 
+			\draw [color={rgb, 255:red, 24; green, 75; blue, 134 }  ,draw opacity=1 ][line width=0.75]    (495.26,114.76) -- (263.92,97.11) ;
+			\draw [shift={(261.93,96.96)}, rotate = 4.36] [color={rgb, 255:red, 24; green, 75; blue, 134 }  ,draw opacity=1 ][line width=0.75]    (6.56,-1.97) .. controls (4.17,-0.84) and (1.99,-0.18) .. (0,0) .. controls (1.99,0.18) and (4.17,0.84) .. (6.56,1.97)   ;
+			%Straight Lines [id:da7149357569103133] 
+			\draw [line width=0.75]    (318.17,220.67) -- (262.76,98.78) ;
+			\draw [shift={(261.93,96.96)}, rotate = 65.55] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-1.97) .. controls (4.17,-0.84) and (1.99,-0.18) .. (0,0) .. controls (1.99,0.18) and (4.17,0.84) .. (6.56,1.97)   ;
+			%Straight Lines [id:da4101903144183777] 
+			\draw [color={rgb, 255:red, 24; green, 75; blue, 134 }  ,draw opacity=1 ][line width=0.75]    (434.93,86.29) -- (203.59,68.65) ;
+			\draw [shift={(201.59,68.5)}, rotate = 4.36] [color={rgb, 255:red, 24; green, 75; blue, 134 }  ,draw opacity=1 ][line width=0.75]    (6.56,-1.97) .. controls (4.17,-0.84) and (1.99,-0.18) .. (0,0) .. controls (1.99,0.18) and (4.17,0.84) .. (6.56,1.97)   ;
+			%Straight Lines [id:da0645503891210557] 
+			\draw [color={rgb, 255:red, 225; green, 48; blue, 48 }  ,draw opacity=0.23 ][line width=0.75]    (495.26,114.76) -- (474.53,56.55) ;
+			\draw [shift={(473.86,54.67)}, rotate = 70.39] [color={rgb, 255:red, 225; green, 48; blue, 48 }  ,draw opacity=0.23 ][line width=0.75]    (6.56,-1.97) .. controls (4.17,-0.84) and (1.99,-0.18) .. (0,0) .. controls (1.99,0.18) and (4.17,0.84) .. (6.56,1.97)   ;
+			%Straight Lines [id:da06023559822740465] 
+			\draw [color={rgb, 255:red, 225; green, 48; blue, 48 }  ,draw opacity=0.23 ][line width=0.75]    (495.26,114.76) -- (459.98,62.33) ;
+			\draw [shift={(458.86,60.67)}, rotate = 56.06] [color={rgb, 255:red, 225; green, 48; blue, 48 }  ,draw opacity=0.23 ][line width=0.75]    (6.56,-1.97) .. controls (4.17,-0.84) and (1.99,-0.18) .. (0,0) .. controls (1.99,0.18) and (4.17,0.84) .. (6.56,1.97)   ;
+			%Straight Lines [id:da27957755052871414] 
+			\draw [color={rgb, 255:red, 225; green, 48; blue, 48 }  ,draw opacity=0.23 ][line width=0.75]    (495.26,114.76) -- (445.38,72.46) ;
+			\draw [shift={(443.86,71.17)}, rotate = 40.3] [color={rgb, 255:red, 225; green, 48; blue, 48 }  ,draw opacity=0.23 ][line width=0.75]    (6.56,-1.97) .. controls (4.17,-0.84) and (1.99,-0.18) .. (0,0) .. controls (1.99,0.18) and (4.17,0.84) .. (6.56,1.97)   ;
+			%Straight Lines [id:da39313483499256174] 
+			\draw [line width=0.75]    (318.17,220.67) -- (202.81,70.09) ;
+			\draw [shift={(201.59,68.5)}, rotate = 52.54] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-1.97) .. controls (4.17,-0.84) and (1.99,-0.18) .. (0,0) .. controls (1.99,0.18) and (4.17,0.84) .. (6.56,1.97)   ;
+			%Straight Lines [id:da19127172252567104] 
+			\draw [color={rgb, 255:red, 225; green, 48; blue, 48 }  ,draw opacity=1 ][line width=0.75]    (495.26,114.76) -- (489.14,56.28) ;
+			\draw [shift={(488.93,54.29)}, rotate = 84.02] [color={rgb, 255:red, 225; green, 48; blue, 48 }  ,draw opacity=1 ][line width=0.75]    (6.56,-1.97) .. controls (4.17,-0.84) and (1.99,-0.18) .. (0,0) .. controls (1.99,0.18) and (4.17,0.84) .. (6.56,1.97)   ;
+			%Straight Lines [id:da8678800023319494] 
+			\draw [color={rgb, 255:red, 225; green, 48; blue, 48 }  ,draw opacity=1 ][line width=0.75]    (495.26,114.76) -- (436.74,87.15) ;
+			\draw [shift={(434.93,86.29)}, rotate = 25.25] [color={rgb, 255:red, 225; green, 48; blue, 48 }  ,draw opacity=1 ][line width=0.75]    (6.56,-1.97) .. controls (4.17,-0.84) and (1.99,-0.18) .. (0,0) .. controls (1.99,0.18) and (4.17,0.84) .. (6.56,1.97)   ;
+			%Straight Lines [id:da6915008886724509] 
+			\draw [line width=0.75]    (318.17,220.67) -- (487.5,55.69) ;
+			\draw [shift={(488.93,54.29)}, rotate = 135.75] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-1.97) .. controls (4.17,-0.84) and (1.99,-0.18) .. (0,0) .. controls (1.99,0.18) and (4.17,0.84) .. (6.56,1.97)   ;
+			%Straight Lines [id:da5022742800032485] 
+			\draw [color={rgb, 255:red, 225; green, 48; blue, 48 }  ,draw opacity=1 ][line width=0.75]    (261.93,96.96) -- (203.4,69.35) ;
+			\draw [shift={(201.59,68.5)}, rotate = 25.25] [color={rgb, 255:red, 225; green, 48; blue, 48 }  ,draw opacity=1 ][line width=0.75]    (6.56,-1.97) .. controls (4.17,-0.84) and (1.99,-0.18) .. (0,0) .. controls (1.99,0.18) and (4.17,0.84) .. (6.56,1.97)   ;
+			%Straight Lines [id:da5473844860139596] 
+			\draw [color={rgb, 255:red, 225; green, 48; blue, 48 }  ,draw opacity=0.23 ][line width=0.75]    (451.26,111.76) -- (392.74,84.15) ;
+			\draw [shift={(390.93,83.29)}, rotate = 25.25] [color={rgb, 255:red, 225; green, 48; blue, 48 }  ,draw opacity=0.23 ][line width=0.75]    (6.56,-1.97) .. controls (4.17,-0.84) and (1.99,-0.18) .. (0,0) .. controls (1.99,0.18) and (4.17,0.84) .. (6.56,1.97)   ;
+			%Straight Lines [id:da7710733698012658] 
+			\draw [color={rgb, 255:red, 225; green, 48; blue, 48 }  ,draw opacity=0.23 ][line width=0.75]    (405.26,108.26) -- (346.74,80.65) ;
+			\draw [shift={(344.93,79.79)}, rotate = 25.25] [color={rgb, 255:red, 225; green, 48; blue, 48 }  ,draw opacity=0.23 ][line width=0.75]    (6.56,-1.97) .. controls (4.17,-0.84) and (1.99,-0.18) .. (0,0) .. controls (1.99,0.18) and (4.17,0.84) .. (6.56,1.97)   ;
+			%Straight Lines [id:da9227909618778152] 
+			\draw [color={rgb, 255:red, 225; green, 48; blue, 48 }  ,draw opacity=0.23 ][line width=0.75]    (360.26,104.76) -- (301.74,77.15) ;
+			\draw [shift={(299.93,76.29)}, rotate = 25.25] [color={rgb, 255:red, 225; green, 48; blue, 48 }  ,draw opacity=0.23 ][line width=0.75]    (6.56,-1.97) .. controls (4.17,-0.84) and (1.99,-0.18) .. (0,0) .. controls (1.99,0.18) and (4.17,0.84) .. (6.56,1.97)   ;
+			%Straight Lines [id:da5723278015088722] 
+			\draw [color={rgb, 255:red, 225; green, 48; blue, 48 }  ,draw opacity=0.23 ][line width=0.75]    (313.26,101.76) -- (254.74,74.15) ;
+			\draw [shift={(252.93,73.29)}, rotate = 25.25] [color={rgb, 255:red, 225; green, 48; blue, 48 }  ,draw opacity=0.23 ][line width=0.75]    (6.56,-1.97) .. controls (4.17,-0.84) and (1.99,-0.18) .. (0,0) .. controls (1.99,0.18) and (4.17,0.84) .. (6.56,1.97)   ;
+			%Curve Lines [id:da5195675200683977] 
+			\draw    (259.18,125.34) .. controls (248.18,110.34) and (270.18,75.34) .. (290.68,82.34) ;
+			%Curve Lines [id:da6266371980695632] 
+			\draw [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=0.28 ]   (231.76,82.73) .. controls (244.98,101.36) and (256.47,73.41) .. (261.02,61.57) ;
+			\draw [shift={(261.68,59.84)}, rotate = 110.85] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=0.28 ][line width=0.75]    (6.56,-1.97) .. controls (4.17,-0.84) and (1.99,-0.18) .. (0,0) .. controls (1.99,0.18) and (4.17,0.84) .. (6.56,1.97)   ;
+
+			% Text Node
+			\draw (313.68,224.1) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {$\displaystyle O$};
+			% Text Node
+			\draw (522.18,219.1) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {$\displaystyle x$-axis};
+			% Text Node
+			\draw (307.18,41.6) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {$\displaystyle y$-axis};
+			% Text Node
+			\draw (223.68,282.5) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {$\displaystyle z$-axis};
+			% Text Node
+			\draw (398.11,177.95) node [anchor=north west][inner sep=0.75pt]  [font=\tiny,rotate=-331.39] [align=left] {$\displaystyle \overrightarrow{O\overline{P}} =\overline{p} =\overline{\alpha }( s_{0})$};
+			% Text Node
+			\draw (247.36,136.96) node [anchor=north west][inner sep=0.75pt]  [font=\tiny,rotate=-52.79] [align=left] {$\displaystyle \overrightarrow{OZ} =y+d$};
+			% Text Node
+			\draw (288.83,122.4) node [anchor=north west][inner sep=0.75pt]  [font=\tiny,rotate=-65.29] [align=left] {$\displaystyle \overrightarrow{OP} =p=\alpha ( s_{0})$};
+			% Text Node
+			\draw (323.64,106.04) node [anchor=north west][inner sep=0.75pt]  [font=\tiny,rotate=-4.57] [align=left] {$\displaystyle \overrightarrow{\overline{P} P} =d=p-\overline{p}$};
+			% Text Node
+			\draw (336.64,68.54) node [anchor=north west][inner sep=0.75pt]  [font=\tiny,rotate=-4.57] [align=left] {$\displaystyle d=p-\overline{p}$};
+			% Text Node
+			\draw (486.68,44.1) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {$\displaystyle X$};
+			% Text Node
+			\draw (429.18,77.1) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {$\displaystyle Y$};
+			% Text Node
+			\draw (197.68,56.6) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {$\displaystyle Z$};
+			% Text Node
+			\draw (508.47,54.21) node [anchor=north west][inner sep=0.75pt]  [font=\tiny,rotate=-84.76] [align=left] {$\displaystyle \overrightarrow{\overline{P} X} =x-\overline{p}$};
+			% Text Node
+			\draw (413.65,131.09) node [anchor=north west][inner sep=0.75pt]  [font=\tiny,rotate=-315.99] [align=left] {$\displaystyle x$};
+			% Text Node
+			\draw (258.18,82.1) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {$\displaystyle P$};
+			% Text Node
+			\draw (521.41,134.47) node [anchor=north west][inner sep=0.75pt]  [font=\tiny,rotate=-1.66] [align=left] {$\displaystyle \overline{\alpha }( s)$};
+			% Text Node
+			\draw (253.91,125.47) node [anchor=north west][inner sep=0.75pt]  [font=\tiny,rotate=-1.66] [align=left] {$\displaystyle \alpha ( s)$};
+			% Text Node
+			\draw (493.18,118.1) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {$\displaystyle \overline{P}$};
+			% Text Node
+			\draw (355.03,156.2) node [anchor=north west][inner sep=0.75pt]  [font=\tiny,rotate=-310.39] [align=left] {$\displaystyle \overrightarrow{OY} =y$};
+			% Text Node
+			\draw (229.4,45.75) node [anchor=north west][inner sep=0.75pt]  [font=\tiny,rotate=-359.7] [align=left] {$\displaystyle \overrightarrow{PZ} =\overrightarrow{\overline{P} Y} =y-\overline{p}$};
+		\end{tikzpicture}
+
+		\scriptsize Rotation of \(x\) about \(\bar p\), followed by translation by \(d=p-\bar p\).
+	\end{center}
+
+	\begin{enumerate}
+		\item Let $\bar P$ denote the tip of the vector $\bar p$ starting at $O$. The corresponding geometric vector is denoted by $\overrightarrow{O\bar P}=\bar p$. Similarly, let $X$ denote the tip of the vector $x$ starting at $O$, so that $\overrightarrow{OX}=x$. \( \overrightarrow{\bar PX}=x-\bar p \)  under rotation about $\bar P$, $\overrightarrow{\bar PX}$ is rotated to \( \overrightarrow{\bar PY}=\rho(x-\bar p) \) whose tip is at $Y$. Hence,
+		      \begin{equation}
+			      \begin{aligned}
+				      y=\overrightarrow{OY}
+				       & =\overrightarrow{O\bar P}
+				      +\overrightarrow{\bar PY}    \\
+				       & =\bar p+\rho(x-\bar p).
+			      \end{aligned}
+			      \label{eq:proof-of-the-fundamental-theorem-2}
+		      \end{equation}
+		\item
+		      Translate by $d=p-\bar p$, which is represented by both $\overrightarrow{\bar PP}$ and its parallel translate $\overrightarrow{YZ}$. We have
+		      \[
+			      \begin{aligned}
+				      \overrightarrow{PZ}
+				       & =\overrightarrow{OZ}-\overrightarrow{OP} \\
+				       & =(y+d)-(\bar p+d)                        \\
+				       & =y-\bar p.
+			      \end{aligned}
+		      \]
+		      Also, from the triangle $O\bar PY$, one has
+		      \[
+			      \overrightarrow{\bar PY}=y-\bar p=\overrightarrow{PZ}.
+		      \]
+
+		      Finally, $Z$ is the image of $X$ under the full rigid motion. Its position vector from $O$ is
+		      \begin{equation}
+			      \begin{aligned}
+				      \overrightarrow{OZ}
+				       & =y+d                            \\
+				       & =\bar p+\rho(x-\bar p)+p-\bar p \\
+				       & =p+\rho(x-\bar p)               \\
+				       & =M(x),
+			      \end{aligned}
+			      \label{eq:proof-of-the-fundamental-theorem-3}
+		      \end{equation}
+		      where we have used \eqref{eq:proof-of-the-fundamental-theorem-2} and the fact that $d=p-\bar p$.
+	\end{enumerate}
+
+	Thus, the rigid motion is given by
+	\begin{equation}\label{eq:rigid-motion-aligning-points}
+		M(x)=p+\rho(x-\bar p)
+		=\rho(x)+c,
+		\qquad c=p-\rho(\bar p).
+	\end{equation}
+	In particular, plugging in $x=\bar p$ gives \( M(\bar p)=p. \)
+
+	Moreover, every orientation-preserving rigid motion with rotational part $\rho$ has the form $\rho(x)+c$. Since the condition $M(\bar p)=p$ uniquely determines $c=p-\rho(\bar p)$, the constructed motion is the unique rigid motion with the prescribed rotational part $\rho$ that maps $\bar p$ to $p$.
+\end{remark}
+
+We will prove the existence part of the Fundamental Theorem in the next class.

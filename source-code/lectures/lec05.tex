@@ -1,0 +1,613 @@
+\lecture_date{Dec 4 2026}
+\chapter{Lecture 05}
+\section{Global Properties of Plane Curves}
+
+A differentiable function on a closed interval \( [a, b] \) is the restriction of a differentiable function on an open interval \( J \) with \( [a, b] \subset J \).
+
+\begin{definition}[Closed plane curve]
+	A \emph{closed plane curve} is a regular parametrised curve \( \alpha:[a,b]\to\mathbb{R}^2 \) such that \( \alpha \) and all its derivatives agree at \( a \) and \( b \), i.e.,
+	\begin{equation}
+		\alpha(a)=\alpha(b),\quad \alpha'(a)=\alpha'(b),\quad \alpha''(a)=\alpha''(b),\quad \ldots
+		\label{eq:closed-plane-curve}
+	\end{equation}
+\end{definition}
+\begin{definition}[Simple closed curve]
+	The closed curve \( \alpha \) is \emph{simple} if it has no further self-intersections; i.e., if \( t_1, t_2 \in [a, b) \) and \( t_1 \neq t_2 \), then \( \alpha(t_1)\neq\alpha(t_2) \).
+\end{definition}
+\begin{figure}[ht]
+	\centering
+	\begin{subfigure}[b]{0.47\textwidth}
+		\centering
+		\tikzset{every picture/.style={line width=0.75pt}}
+		\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+			\draw    (176.42,206.37) .. controls (96.42,227.37) and (126.42,196.37) .. (123.42,173.37) .. controls (120.42,150.37) and (95.42,150.37) .. (139.42,98.37) .. controls (183.42,46.37) and (156.42,164.37) .. (213.42,134.37) .. controls (270.42,104.37) and (263.42,188.37) .. (176.42,206.37) -- cycle ;
+			\draw [shift={(135.32,213.32)}, rotate = 186.12] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+			\draw [shift={(114.57,137.44)}, rotate = 289.18] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+			\draw [shift={(171.54,108.12)}, rotate = 72.53] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+			\draw [shift={(242.65,165.87)}, rotate = 125.42] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+			%Straight Lines [id:da41392975894817285] 
+			\draw    (186.07,204.28) -- (235.3,187.39) ;
+			\draw [shift={(237.19,186.74)}, rotate = 161.07] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+			%Straight Lines [id:da7853532146576158] 
+			\draw    (186.07,204.28) -- (180.63,185.33) ;
+			\draw [shift={(180.08,183.41)}, rotate = 73.98] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+			%Straight Lines [id:da010981081745940036] 
+			\draw    (190.72,138.8) -- (198.59,121.24) ;
+			\draw [shift={(199.41,119.41)}, rotate = 114.14] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+			%Straight Lines [id:da6688897285297013] 
+			\draw    (190.72,138.8) -- (165.55,122.62) ;
+			\draw [shift={(163.87,121.54)}, rotate = 32.75] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+		\end{tikzpicture}
+		\caption{A simple closed curve}
+		\label{fig:closed-simple-curve}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.47\textwidth}
+		\centering
+		\tikzset{every picture/.style={line width=0.75pt}}
+		\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+			\draw    (429.08,207.03) .. controls (349.08,228.03) and (384.86,189.74) .. (381.86,166.74) .. controls (378.86,143.74) and (342.08,125.03) .. (406.52,104.08) .. controls (470.96,83.12) and (419.86,214.74) .. (397.19,156.74) .. controls (374.52,98.74) and (516.08,189.03) .. (429.08,207.03) -- cycle ;
+			\draw [shift={(386.56,212.54)}, rotate = 200.27] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+			\draw [shift={(368.81,130.38)}, rotate = 288.77] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+			\draw [shift={(436.59,136.59)}, rotate = 104.48] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+			\draw [shift={(439.82,155.54)}, rotate = 43.02] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+			%Straight Lines [id:da7359419764234797] 
+			\draw    (438.74,204.94) -- (463.29,196.71) ;
+			\draw [shift={(465.19,196.08)}, rotate = 161.47] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+			%Straight Lines [id:da9081682347100242] 
+			\draw    (438.74,204.94) -- (433.3,186) ;
+			\draw [shift={(432.74,184.08)}, rotate = 73.98] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+			%Straight Lines [id:da43362432715265387] 
+			\draw    (403.9,168.69) -- (416.94,178.85) ;
+			\draw [shift={(418.52,180.08)}, rotate = 217.91] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+			%Straight Lines [id:da09078436153055569] 
+			\draw    (403.9,168.69) -- (414.52,156.9) ;
+			\draw [shift={(415.86,155.41)}, rotate = 132.01] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+		\end{tikzpicture}
+		\caption{A (nonsimple) closed curve}
+		\label{fig:closed-nonsimple-curve}
+	\end{subfigure}
+\end{figure}
+
+We usually consider the curve \( \alpha:[0,\ell]\to\mathbb{R}^2 \) parametrised by arc length \( s \); hence, \( \ell \) is the length of \( \alpha \).
+
+\subsection{Isoperimetric Inequality}
+
+We assume that a simple closed curve \( C \) in the plane bounds a region of this plane that is called the \emph{interior of \( C \)}.
+
+\begin{center}
+	\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+
+	\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+		%uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+
+		%Curve Lines [id:da1299203886880982] 
+		\draw [fill={rgb, 255:red, 0; green, 0; blue, 0 }  ,fill opacity=0.1 ]   (298.92,116.14) .. controls (233.57,133.3) and (258.08,107.97) .. (255.63,89.18) .. controls (253.18,70.39) and (232.75,70.39) .. (268.7,27.91) .. controls (304.64,-14.57) and (282.59,81.83) .. (329.15,57.32) .. controls (375.72,32.81) and (370,101.44) .. (298.92,116.14) -- cycle ;
+		\draw [shift={(266.22,121.83)}, rotate = 185.69] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+		\draw [shift={(248.18,60.72)}, rotate = 288.63] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+		\draw [shift={(294.8,35.4)}, rotate = 72.5] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+		\draw [shift={(353.36,82.54)}, rotate = 125.09] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+		%Straight Lines [id:da1738738270571537] 
+		\draw    (402.52,41.31) -- (331.71,76.5) ;
+		\draw [shift={(329.92,77.39)}, rotate = 333.58] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+
+		% Text Node
+		\draw (391.78,17.33) node [anchor=north west][inner sep=0.75pt]  [font=\footnotesize] [align=left] {Interior of \( \displaystyle C \)};
+
+
+	\end{tikzpicture}
+
+\end{center}
+
+\begin{definition}
+	The parameters of a simple closed curve can be so chosen that if one goes along the curve in the direction of increasing parameters, then the interior of the curve remains to the left. Such a curve will be called \emph{positively oriented}.
+\end{definition}
+
+\textbf{Guiding question.}	Of all simple closed curves in the plane with a given length \( \ell \), which one bounds the largest area?
+
+Let \( \alpha(t)=(x(t),y(t)) \) with \( t\in[a,b] \) be a positively oriented simple closed curve and let \( t \) be an arbitrary parameter. Denote the trace of \( \alpha \) in \( \mathbb{R}^2 \) by \( C=\alpha([a,b]) \) and let \( R \) be the bounded component of \( \mathbb{R}^2 \setminus C \). Suppose there is an open set \( U \) containing \( \overline{R} = R \cup C \) such that \( p,q:U\to\mathbb{R} \) are of class \( C^1 \).
+
+\begin{center}
+	\begin{tikzpicture}
+		\draw[dashed,thick] (0,0) ellipse (2cm and 1.45cm);
+
+		\draw[thick,fill=black!10]
+		(-1.3,-0.2)
+		.. controls (-1.7,0.7) and (-0.4,0.4) .. (0.1,0.9)
+		.. controls (1.4,1.5) and (1.7,0.1) .. (0.9,-0.3)
+		.. controls (0.2,-1.2) and (-1,-1) .. (-1.3,-0.2);
+
+		\node at (0,0) {\( R \)};
+		\node at (1.3,-0.5) {\( C \)};
+		\node at (2,1) {\( U \)};
+	\end{tikzpicture}
+\end{center}
+
+Green's theorem states that
+\begin{equation}
+	\iint_R \left(\frac{\partial q}{\partial x}-\frac{\partial p}{\partial y}\right)\,dx\,dy=\oint_C p\,dx+q\,dy.
+	\label{eq:greens-theorem}
+\end{equation}
+
+Since \( C \) is parametrised by \( \alpha(t) = (x(t), y(t)) \), the right-hand side of \autoref{eq:greens-theorem} means
+\[
+	\int_a^b \left[p(x(t),y(t))x'(t)+q(x(t),y(t))y'(t)\right]\,dt.
+\]
+
+Now, take
+\begin{equation}
+	p(x,y)=-y,\qquad q(x,y)=x.
+	\label{eq:green-functions}
+\end{equation}
+
+Then
+\[
+	\frac{\partial q}{\partial x}=1,\qquad \frac{\partial p}{\partial y}=-1.
+\]
+
+Thus, the left-hand side of \autoref{eq:greens-theorem} reads
+\[
+	\iint_R 2\,dx\,dy=2A,
+\]
+where \( A \) is the area of \( R \), while the right-hand side of \autoref{eq:greens-theorem} reads
+\[
+	\int_a^b \left[-y(t)x'(t)+x(t)y'(t)\right]\,dt.
+\]
+
+But since the curve is closed, one has
+\begin{equation}
+	x(a)=x(b),\qquad y(a)=y(b).
+	\label{eq:closed-coordinate-functions}
+\end{equation}
+
+Then, by the fundamental theorem of calculus,
+\begin{align*}
+	\int_a^b y(t)x'(t)\,dt+\int_a^b x(t)y'(t)\,dt
+	 & =\int_a^b \frac{d}{dt}\bigl(x(t)y(t)\bigr)\,dt \\
+	 & =x(b)y(b)-x(a)y(a)                             \\
+	 & =0,
+\end{align*}
+by \autoref{eq:closed-coordinate-functions}.
+
+Thus,
+\begin{equation}
+	-\int_a^b y(t)x'(t)\,dt=\int_a^b x(t)y'(t)\,dt.
+	\label{eq:area-integral-relation}
+\end{equation}
+
+Also, we had
+\begin{equation}
+	A=\frac12\int_a^b \left[x(t)y'(t)-y(t)x'(t)\right]\,dt.
+	\label{eq:area-formula}
+\end{equation}
+
+Combining \autoref{eq:area-integral-relation} and \autoref{eq:area-formula}, one has
+
+\begin{equation}
+	A =-\int_a^b y(t)x'(t)\,dt = \int_a^b x(t)y'(t)\,dt = \frac12\int_a^b \left[x(t)y'(t)-y(t)x'(t)\right]\,dt.
+	\label{eq:equivalent-area-formulae}
+\end{equation}
+
+
+\begin{theorem}[The Isoperimetric Inequality]
+	\label{thm:isoperimetric-inequality}
+	Let \( C \) be a simple closed plane curve with length \( \ell \), and let \( A \) be the area of the region bounded by \( C \). Then
+	\begin{equation}
+		\ell^2-4\pi A\geq 0,
+		\label{eq:isoperimetric-inequality}
+	\end{equation}
+	and equality holds if and only if \( C \) is a circle.
+\end{theorem}
+
+\begin{proof}
+	Let \( E, E' \) be two parallel lines that do not meet the closed curve \( C \). Move them towards each other until they first meet \( C \). So, we have two parallel lines \( L' \) and \( L \), tangent to \( C \).
+
+	Now draw a circle \( S^1 \) which is tangent to both \( L \) and \( L' \) and does not intersect \( C \).
+
+	\begin{center}
+		\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+		\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+			\draw    (199.42,14.91) -- (199.42,288.3) ;
+			%Straight Lines [id:da6079275610361499] 
+			\draw    (331.42,14.11) -- (331.42,288.3) ;
+			%Straight Lines [id:da823918894827182] 
+			\draw  [dash pattern={on 4.5pt off 4.5pt}]  (360.62,14.11) -- (360.62,291.8) ;
+			%Straight Lines [id:da8814456120697014] 
+			\draw  [dash pattern={on 4.5pt off 4.5pt}]  (171.02,14.91) -- (171.02,291.3) ;
+			%Straight Lines [id:da7374996074260537] 
+			\draw    (265.42,16.51) -- (265.42,288.3) ;
+			\draw [shift={(265.42,14.51)}, rotate = 90] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+			%Straight Lines [id:da3815292284209977] 
+			\draw    (199.2,206.4) -- (387.8,206.4) ;
+			\draw [shift={(389.8,206.4)}, rotate = 180] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+			%Straight Lines [id:da6231148588379418] 
+			\draw    (265.5,206.5) -- (311.3,249.92) ;
+			\draw [shift={(312.75,251.3)}, rotate = 223.48] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+			%Straight Lines [id:da5705004353013291] 
+			\draw    (265.5,206.5) -- (311.95,100.13) ;
+			\draw [shift={(312.75,98.3)}, rotate = 113.59] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+			%Straight Lines [id:da3937945887213713] 
+			\draw    (265.5,206.5) -- (310.75,206.31) ;
+			\draw [shift={(312.75,206.3)}, rotate = 179.76] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+			%Straight Lines [id:da6115706108712531] 
+			\draw    (312.75,206.3) -- (312.75,100.3) ;
+			\draw [shift={(312.75,98.3)}, rotate = 90] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+			%Straight Lines [id:da6975820039039873] 
+			\draw    (312.75,206.3) -- (312.75,249.3) ;
+			\draw [shift={(312.75,251.3)}, rotate = 270] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-2.94) .. controls (4.17,-1.38) and (1.99,-0.4) .. (0,0) .. controls (1.99,0.4) and (4.17,1.38) .. (6.56,2.94)   ;
+			%Straight Lines [id:da20638782705934855] 
+			\draw    (200,293.94) -- (257.25,293.94) ;
+			%Straight Lines [id:da563694831933039] 
+			\draw    (273.25,293.94) -- (330.75,293.94) ;
+			%Curve Lines [id:da7179284463022894] 
+			\draw [color={rgb, 255:red, 0; green, 36; blue, 255 }  ,draw opacity=1 ]   (200,61.3) .. controls (200.5,32.8) and (258.5,20.8) .. (253,36.3) .. controls (247.5,51.8) and (268.25,72.55) .. (279,62.3) .. controls (289.75,52.05) and (332,53.8) .. (331.5,74.3) ;
+			%Curve Lines [id:da467276143217504] 
+			\draw [color={rgb, 255:red, 51; green, 134; blue, 0 }  ,draw opacity=1 ]   (200,61.3) .. controls (200,99.3) and (227.5,72.3) .. (238,106.8) .. controls (248.5,141.3) and (331,96.3) .. (331.5,74.3) ;
+			%Shape: Arc [id:dp6974210036012167] 
+			\draw  [draw opacity=0] (331.4,206.5) .. controls (331.4,206.5) and (331.4,206.5) .. (331.4,206.5) .. controls (331.4,206.5) and (331.4,206.5) .. (331.4,206.5) .. controls (331.4,242.9) and (301.9,272.4) .. (265.5,272.4) .. controls (229.1,272.4) and (199.6,242.9) .. (199.6,206.5) -- (265.5,206.5) -- cycle ; \draw  [color={rgb, 255:red, 51; green, 134; blue, 0 }  ,draw opacity=1 ] (331.4,206.5) .. controls (331.4,206.5) and (331.4,206.5) .. (331.4,206.5) .. controls (331.4,206.5) and (331.4,206.5) .. (331.4,206.5) .. controls (331.4,242.9) and (301.9,272.4) .. (265.5,272.4) .. controls (229.1,272.4) and (199.6,242.9) .. (199.6,206.5) ;
+			%Shape: Arc [id:dp30136352504872954] 
+			\draw  [draw opacity=0] (199.2,206.4) .. controls (199.2,206.4) and (199.2,206.4) .. (199.2,206.4) .. controls (199.2,170) and (228.7,140.5) .. (265.1,140.5) .. controls (301.11,140.5) and (330.38,169.38) .. (330.99,205.25) -- (265.1,206.4) -- cycle ; \draw  [color={rgb, 255:red, 0; green, 36; blue, 255 }  ,draw opacity=1 ] (199.2,206.4) .. controls (199.2,206.4) and (199.2,206.4) .. (199.2,206.4) .. controls (199.2,170) and (228.7,140.5) .. (265.1,140.5) .. controls (301.11,140.5) and (330.38,169.38) .. (330.99,205.25) ;
+
+			% Text Node
+			\draw (175.9,54.2) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle \alpha ( s_{1} \))};
+			% Text Node
+			\draw (164.4,-1.25) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle E' \)};
+			% Text Node
+			\draw (193.4,-1.25) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle L' \)};
+			% Text Node
+			\draw (324.9,-1.25) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle L \)};
+			% Text Node
+			\draw (355.4,-1.25) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle E \)};
+			% Text Node
+			\draw (331.4,69.7) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle \alpha ( 0) \)};
+			% Text Node
+			\draw (252.9,194) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {O};
+			% Text Node
+			\draw (389.9,199.5) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle x \)-axis};
+			% Text Node
+			\draw (253.75,-1.25) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle y \)-axis};
+			% Text Node
+			\draw (299.25,82) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle \alpha ( s) \)};
+			% Text Node
+			\draw (307.25,255) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle \overline{\alpha }( s) \)};
+			% Text Node
+			\draw (300.75,218.5) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle \overline{y} \)};
+			% Text Node
+			\draw (302,158) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle y \)};
+			% Text Node
+			\draw (276.5,192) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle x = \overline{x} \)};
+			% Text Node
+			\draw (259.25,287.5) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle 2r \)};
+			% Text Node
+			\draw (174.9,199.2) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle \overline{\alpha }( s_{1} \))};
+			% Text Node
+			\draw (332.4,192.7) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle \overline{\alpha }( 0 \))};
+
+
+		\end{tikzpicture}
+	\end{center}
+
+	Let \( O \) be the centre of \( S^1 \) and take a coordinate system with origin at \( O \) and the \( x \)-axis perpendicular to \( L \) and \( L' \). Parametrise \( C \) by arc length using the following curve:
+	\[
+		\alpha(s)=(x(s),y(s)),\qquad s\in[0,\ell],
+	\]
+	so that it is positively oriented and the tangency points of \( L' \) and \( L \) are at \( s = s_1 \) and \( s = 0 \), respectively.
+
+	We parametrise\footnote{not necessarily by arc-length} the ``comparison circle'' \( S^1 \) by a curve
+	\[
+		\bar{\alpha}(s)=(\bar{x}(s),\bar{y}(s)),\qquad s\in[0,\ell].
+	\]
+	such that:
+	\begin{equation}
+		\bar{\alpha}(s)=(\bar{x}(s),\bar{y}(s))=(x(s),\bar{y}(s)),\qquad s\in[0,\ell]
+		\label{eq:comparison-circle}
+	\end{equation}
+	and
+	\[
+		\bar{y}(s)=
+		\begin{cases}
+			\sqrt{r^2-x(s)^2},  & s\in[0,s_1],    \\
+			-\sqrt{r^2-x(s)^2}, & s\in[s_1,\ell],
+		\end{cases}
+	\]
+	with \( 2r \) being the distance between \( L \) and \( L' \).
+
+	By construction,
+	\[
+		x(0)=r,\qquad x(s_1)=-r,\qquad x(\ell)=r.
+	\]
+
+	By using \autoref{eq:equivalent-area-formulae} and denoting by \( \bar{A} \) the area bounded by \( S^1 \), one has
+	\begin{equation}
+		A=\int_0^\ell x(s)y'(s)\,ds,\qquad \bar{A}=\pi r^2=-\int_0^\ell\bar{y}(s)x'(s)\,ds,
+		\label{eq:areas-of-curves}
+	\end{equation}
+
+	where justification for the second equality is as follows:
+	\begin{align*}
+		-\int_0^\ell \bar{y}(s)x'(s)\,ds
+		 & =-\int_0^{s_1}\sqrt{r^2-x(s)^2}\,x'(s)\,ds+\int_{s_1}^{\ell}\sqrt{r^2-x(s)^2}\,x'(s)\,ds     \\
+		 & =-\int_r^{-r}\sqrt{r^2-x^2}\,dx+\int_{-r}^{r}\sqrt{r^2-x^2}\,dx \qquad \text{(substitution)} \\
+		 & =2\int_{-r}^{r}\sqrt{r^2-x^2}\,dx                                                            \\
+		 & = \pi r^2.
+	\end{align*}
+
+	Thus,
+	\begin{equation}
+		A+\pi r^2=\int_0^\ell \left[x(s)y'(s)-\bar{y}(s)x'(s)\right]\,ds.
+		\label{eq:sum-of-areas}
+	\end{equation}
+
+	Now, write
+	\[
+		x(s)y'(s)-\bar{y}(s)x'(s)=(x(s),\bar{y}(s))\cdot(y'(s),-x'(s)).
+	\]
+
+	Now,
+	\[
+		\|(x(s),\bar{y}(s))\|=\sqrt{x(s)^2+\bar{y}(s)^2}=r,
+	\]
+	and
+	\[
+		\|(y'(s),-x'(s))\|=\sqrt{y'(s)^2+x'(s)^2}=1,
+	\]
+	since arc length parametrised curves are of unit speed.
+
+	Now, the Cauchy--Schwarz inequality tells us that
+	\begin{align*}
+		\left|(x(s),\bar{y}(s))\cdot(y'(s),-x'(s))\right|
+		 & \leq \|(x(s),\bar{y}(s))\|\|(y'(s),-x'(s))\| = r
+	\end{align*}
+
+	Therefore,
+	\begin{align*}
+		(x(s),\bar{y}(s))\cdot(y'(s),-x'(s))
+		 & \leq \left|(x(s),\bar{y}(s))\cdot(y'(s),-x'(s))\right| \le r.
+	\end{align*}
+
+	Hence,
+	\begin{equation}
+		x(s)y'(s)-\bar{y}(s)x'(s)\leq r.
+		\label{eq:cauchy-schwarz-bound}
+	\end{equation}
+
+	Integrating both sides of \autoref{eq:cauchy-schwarz-bound} with respect to \( s \) from \( 0 \) to \( \ell \) yields
+	\begin{equation}
+		\int_0^\ell \left[x(s)y'(s)-\bar{y}(s)x'(s)\right]\,ds\leq r\ell.
+		\label{eq:integrated-bound}
+	\end{equation}
+
+	\autoref{eq:sum-of-areas} together with \autoref{eq:integrated-bound} implies
+	\begin{equation}
+		A+\pi r^2\leq r\ell.
+		\label{eq:area-length-bound}
+	\end{equation}
+
+	Now, recall the AM--GM inequality for two nonnegative real numbers \( x, y \):
+	\[
+		\sqrt{xy}\leq\frac{x+y}{2}.
+	\]
+
+	Take \( x = A \) and \( y = \pi r^2 \) above to obtain
+	\begin{equation}
+		\sqrt{A}\sqrt{\pi r^2}\leq\frac{A+\pi r^2}{2}.
+		\label{eq:am-gm-area}
+	\end{equation}
+
+	Combine \autoref{eq:am-gm-area} with \autoref{eq:area-length-bound} to obtain
+	\begin{align}
+		\sqrt{A}\sqrt{\pi r^2}\leq\frac{A+\pi r^2}{2}\leq\frac{\ell r}{2} \label{eq:combined-inequalities}        \\
+		\implies 4\pi r^2 A\leq\ell^2r^2                                                                   \notag \\
+		\implies \ell^2-4\pi A\geq 0\notag,
+	\end{align}
+	as required.
+
+	Now, assume that equality holds in \autoref{eq:isoperimetric-inequality}. Then one has
+	\begin{align}
+		         & \ell^2=4\pi A              \notag                                \\
+		\implies & \ell=2\sqrt{\pi A} \notag                                        \\
+		\implies & \frac{\ell r}{2}=\sqrt{r^2}\sqrt{\pi A} = \sqrt{A}\sqrt{\pi r^2}
+		\label{eq:equality-assumption}
+		.\end{align}
+
+	\autoref{eq:combined-inequalities} together with \autoref{eq:equality-assumption} implies
+	\begin{equation}
+		\sqrt{A}\sqrt{\pi r^2}=\frac{A+\pi r^2}{2}=\frac{\ell r}{2}.
+		\label{eq:equality-chain}
+	\end{equation}
+
+	The second equality in \autoref{eq:equality-chain} thus gives
+	\begin{equation}
+		A+\pi r^2=\ell r.
+		\label{eq:equality-area-length}
+	\end{equation}
+
+	The first equality in \autoref{eq:equality-chain} gives
+	\begin{align}
+		         & (A+\pi r^2)^2-4A(\pi r^2) =0\notag  \\
+		\implies & (A-\pi r^2)^2 =0\notag              \\
+		\implies & A = \pi r^2\label{eq:equality-area}
+		.\end{align}
+
+	Plug in the value of \( A \) from \autoref{eq:equality-area} into \autoref{eq:equality-area-length} to obtain
+
+	\begin{equation}
+		2\pi r^2=\ell r \implies \ell=2\pi r.
+		\label{eq:equality-length}
+	\end{equation}
+
+	Now, we need to see why the equalities \autoref{eq:equality-area} and \autoref{eq:equality-length} force \( C \) to be a circle of radius \( r \).
+
+	If we write
+	\[
+		u(s)=(x(s),\bar{y}(s))\quad\text{and}\quad v(s)=(y'(s),-x'(s)),
+	\]
+	then
+	\begin{align*}
+		\|u(s)-rv(s)\|^2
+		 & =(u(s)-rv(s))\cdot(u(s)-rv(s))              \\
+		 & =\|u(s)\|^2+r^2\|v(s)\|^2-2ru(s)\cdot v(s).
+	\end{align*}
+
+	But
+	\[
+		\|u(s)\|^2=x(s)^2+\bar{y}(s)^2=r^2 \qquad \|v(s)\|^2=1.
+	\]
+	Therefore,
+	\begin{equation}
+		\|u(s)-rv(s)\|^2=2r^2-2ru(s)\cdot v(s).
+		\label{eq:norm-difference}
+	\end{equation}
+
+	Now, put
+	\[
+		h(s)=x(s)y'(s)-\bar{y}(s)x'(s),
+	\]
+	and by \autoref{eq:cauchy-schwarz-bound}, we know that
+	\[
+		r\geq h(s)\implies r-h(s)\geq 0.
+	\]
+
+	But \autoref{eq:sum-of-areas} can be rewritten using \( h(s) \) as
+	\begin{equation}
+		A+\pi r^2=\int_0^\ell h(s)\,ds.
+		\label{eq:area-h}
+	\end{equation}
+
+	Now, the second equality of \autoref{eq:equality-chain} tells us that
+	\begin{equation}
+		A+\pi r^2=\ell r=\int_0^\ell r\,ds.
+		\label{eq:area-r}
+	\end{equation}
+
+	From \autoref{eq:area-h} and \autoref{eq:area-r}, one obtains
+	\begin{equation}
+		\int_0^\ell(r-h(s))\,ds=0.
+		\label{eq:zero-integral}
+	\end{equation}
+
+	We know that the integrand in \autoref{eq:zero-integral} is nonnegative; if \( r - h(s) \) were strictly positive for any value of \( s \in [0, \ell] \), continuity of the integrand implies that the integral in \autoref{eq:zero-integral} cannot be zero.
+
+	Hence,
+	\begin{equation}
+		r=h(s)\quad\text{everywhere on }[0,\ell].
+		\label{eq:h-equals-r}
+	\end{equation}
+
+	Therefore,
+	\[
+		h(s)=u(s)\cdot v(s)=r,\qquad \forall s\in[0,\ell].
+	\]
+
+	Using the above equality in \autoref{eq:norm-difference}, one obtains
+	\begin{align*}
+		         & \|u(s)-rv(s)\|^2=0                  \\
+		\implies & u(s)=rv(s)                          \\
+		\implies & (x(s),\bar{y}(s)) =(ry'(s),-rx'(s))
+		.\end{align*}
+
+	Therefore,
+	\begin{equation}
+		\begin{aligned}
+			x(s)       & =ry'(s),  \\
+			\bar{y}(s) & =-rx'(s).
+		\end{aligned}
+		\label{eq:equality-coordinate-relations}
+	\end{equation}
+
+	From the comparison circle equation,
+	\begin{align}
+		         & x(s)^2+\bar{y}(s)^2=r^2\notag             \\
+		\implies & 2x(s)x'(s)+2\bar{y}(s)\bar{y}'(s)=0\notag \\
+		\implies & x(s)x'(s)+\bar{y}(s)\bar{y}'(s)=0
+		\label{eq:differentiated-circle}
+		.\end{align}
+
+	For any point where \( \bar{y}(s) \neq 0 \), \autoref{eq:differentiated-circle} yields
+	\[
+		\bar{y}(s)\bar{y}'(s)=-x(s)x'(s).
+	\]
+
+	Thus,
+	\begin{align*}
+		\bar{y}'(s) & =-\frac{x(s)x'(s)}{\bar{y}(s)}                                        \\
+		            & =-\frac{x(s)}{\bar{y}(s)}\left[-\frac{\bar{y}(s)}{r}\right]
+		\quad(\text{by \ref{eq:equality-coordinate-relations}})                             \\
+		            & =\frac{x(s)}{r}                                                       \\
+		            & =y'(s),\quad(\text{by \ref{eq:equality-coordinate-relations} again}).
+	\end{align*}
+
+	Therefore,
+	\begin{equation}
+		\bar{y}'(s)=y'(s).
+		\label{eq:equal-derivatives}
+	\end{equation}
+
+	Thus, \autoref{eq:equal-derivatives} implies
+	\begin{align}
+		         & \frac{d}{ds}(y(s)-\bar{y}(s))=0\notag \\
+		\implies & y(s)-\bar{y}(s)=c, \text{a constant}
+		\label{eq:constant-difference}
+		.\end{align}
+
+	Since we took \( \bar{y}(s) \neq 0 \), \autoref{eq:constant-difference} only tells us that \( y(s) - \bar{y}(s) = c \) on a semicircular branch.
+
+	Let \( y(s) - \bar{y}(s) = c_+ \) for the upper piece of the curve \( C \), and \( y(s) - \bar{y}(s) = c_- \) for the lower piece of the curve \( C \).
+
+	Thus,
+	\begin{equation}
+		\begin{aligned}
+			y(s)-\bar{y}(s) & =c_+, &  & s\in(0,s_1),    \\
+			y(s)-\bar{y}(s) & =c_-, &  & s\in(s_1,\ell).
+		\end{aligned}
+		\label{eq:semicircular-constants}
+	\end{equation}
+
+	The upper piece of the curve \( C \) for the parameter values \( s \in (0, s_1) \) has to be an open semicircle, as \( \bar{y}(s) \) values determine a semicircle. Similarly, the lower piece of the curve \( C \) is also a semicircle.
+
+	Now, consider the left endpoint \( Q \) corresponding to the parameter value \( s = s_1 \). The upper piece ends at \( Q \) and the lower piece begins at \( Q \).
+
+	On the upper piece,
+	\[
+		y(s)=\bar{y}(s)+c_+,\qquad s\in(0,s_1).
+	\]
+
+	Therefore,
+	\begin{equation}
+		\lim_{s\nearrow s_1}y(s)=\lim_{s\nearrow s_1}\bar{y}(s)+c_+=c_+.
+		\label{eq:upper-limit}
+	\end{equation}
+
+	Similarly, on the lower piece,
+	\[
+		y(s)=\bar{y}(s)+c_-,\qquad s\in(s_1,\ell).
+	\]
+
+	Therefore,
+	\begin{equation}
+		\lim_{s\searrow s_1}y(s)=\lim_{s\searrow s_1}\bar{y}(s)+c_-=c_-,
+		\label{eq:lower-limit}
+	\end{equation}
+	since \( \bar{y}(s_1) = 0 \).
+
+	But \( \lim_{s\nearrow s_1}y(s)=\lim_{s\searrow s_1}y(s) \) is precisely the \( y \)-coordinate of the point \( Q \) on the curve \( C \). Hence, from \autoref{eq:upper-limit} and \autoref{eq:lower-limit}, one obtains \(c_+=c_-.\)
+
+	Once \( c_+ = c_- = c \), the two semicircular pieces are the graphs
+	\begin{equation}
+		y=c\pm\sqrt{r^2-x^2},\qquad -r\leq x\leq r.
+		\label{eq:semicircle-graphs}
+	\end{equation}
+
+	They share both endpoints \( (-r, c) \) and \( (r, c) \). Since each branch covers the full interval \( [-r, r] \), their union is exactly the circle
+	\begin{equation}
+		x^2+(y-c)^2=r^2,
+		\label{eq:resulting-circle}
+	\end{equation}
+	of radius \( r \) centred at \( (0, c) \).
+
+	Conversely, if \( C \) is a circle of radius \( r \), then \( \ell = 2 \pi r \) and \( A = \pi r^2 \). Thus,
+	\[
+		\ell^2-4\pi A=4\pi^2r^2-4\pi^2r^2=0,
+	\]
+	which completes the proof.
+\end{proof}

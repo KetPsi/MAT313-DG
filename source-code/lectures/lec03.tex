@@ -1,0 +1,135 @@
+\lecture_date{Nov 9 2026}
+\chapter{Lecture 03}
+\section{Proof of the fundamental theorem (continued)}
+\begin{proof}[Proof of existence part of \nameref{thm:fundamental-theorem-of-the-local-theory-of-curves}]
+	\leavevmode\par
+	Choose \( s_0 \), a point \( p_0 \in \mathbb{R}^3 \), and a positively orientated orthonormal initial frame \( \{T_0, N_0, B_0\} \) with \( F_0 = \begin{bmatrix} T_0 & N_0 & B_0 \end{bmatrix} \) being an orthonormal matrix of unit determinant. We now have to construct a curve from prescribed \( \kappa(s) > 0 \) and  \( \tau(s) \).
+
+	Define
+	\begin{equation}
+		A(s) = \begin{bmatrix}
+			0         & -\kappa(s) & 0       \\
+			\kappa(s) & 0          & \tau(s) \\
+			0         & -\tau(s)   & 0
+		\end{bmatrix},
+		\label{eq:lecture-03-1}
+	\end{equation}
+	where \( A(s)^T = -A(s) \).
+
+	We have the matrix differential equation
+	\begin{equation}
+		F'(s) = F(s) A(s) \qquad \text{with } F(s_0) = F_0.
+		\label{eq:lecture-03-2}
+	\end{equation}
+	Explicitly,
+	\begin{align}
+		         &
+		\begin{bmatrix}
+			T_1'(s) & N_1'(s) & B_1'(s) \\
+			T_2'(s) & N_2'(s) & B_2'(s) \\
+			T_3'(s) & N_3'(s) & B_3'(s)
+		\end{bmatrix}
+		=
+		\begin{bmatrix}
+			T_1(s) & N_1(s) & B_1(s) \\
+			T_2(s) & N_2(s) & B_2(s) \\
+			T_3(s) & N_3(s) & B_3(s)
+		\end{bmatrix}
+		\begin{bmatrix}
+			0         & -\kappa(s) & 0       \\
+			\kappa(s) & 0          & \tau(s) \\
+			0         & -\tau(s)   & 0
+		\end{bmatrix} \\
+		\implies &
+		\begin{bmatrix}
+			T_1'(s) & N_1'(s) & B_1'(s) \\
+			T_2'(s) & N_2'(s) & B_2'(s) \\
+			T_3'(s) & N_3'(s) & B_3'(s)
+		\end{bmatrix}
+		=
+		\begin{bmatrix}
+			\kappa(s) N_1(s) & -\kappa(s)T_1(s) - \tau(s)B_1(s) & \tau(s)N_1(s) \\
+			\kappa(s) N_2(s) & -\kappa(s)T_2(s) - \tau(s)B_2(s) & \tau(s)N_2(s) \\
+			\kappa(s) N_3(s) & -\kappa(s)T_3(s) - \tau(s)B_3(s) & \tau(s)N_3(s)
+		\end{bmatrix}\notag
+		.\end{align}
+	By equating the columns, one has
+	\begin{equation}
+		\begin{aligned}
+			T'(s) & = \kappa(s) N(s)                \\
+			N'(s) & = -\kappa(s) T(s) - \tau(s)B(s) \\
+			B'(s) & = \tau(s) N(s)
+			.\end{aligned}
+		\label{eq:lecture-03-3}
+	\end{equation}
+	In other words, we are looking for the unique solution of the linear differential system with continuous coefficients with the initial value
+	\[ F(s_0) = \begin{bmatrix} T(s_0) & N(s_0) & B(s_0) \end{bmatrix} = \begin{bmatrix} T_0 & N_0 & B_0 \end{bmatrix} = F_0.\]
+
+	Now
+	\begin{align*}
+		\frac{d}{ds}\left(F(s)F(s)^T\right)
+		 & = F'(s)F(s)^T + F(s)(F'(s))^T                                                  \\
+		 & = F(s)A(s)F(s)^T + F(s)A^T(s)F(s)^T \qquad [\text{By \eqref{eq:lecture-03-2}}] \\
+		 & = F(s)\left(A(s) + A^T(s)\right)F(s)^T                                         \\
+		 & = 0; \qquad [\because A^T(s) = -A(s)]
+	\end{align*}
+	Thus
+	\begin{equation}
+		F(s)F(s)^T = F(s_0)F(s_0)^T = F_0 F_0^T = I_3.
+		\label{eq:lecture-03-5}
+	\end{equation}
+	Therefore, \( F^{-1}(s) = F(s)^T \). Hence \( F(s)F(s)^T = F(s)^TF(s) = I_3 \). Since \( F(s) \) is an orthogonal matrix, its columns are orthonormal.
+
+	Now the function
+	\begin{equation}
+		g(s) = \det F(s).
+		\label{eq:lecture-03-6}
+	\end{equation}
+	is continuous because the entries of \( F(s) \) are continuous and the determinant is a polynomial in these entries. We know \( g(s) \in \{-1, 1\} \) for every \( s \in I \). And \( g(s_0) = 1 \) as we initially chose.
+
+	If \( g(s) = -1 \) anywhere in \( I \), the intermediate value theorem on the interval between \( s_0 \) and \( s_1 \) would give some \( s_* \) with \( g(s_*) = 0 \), which is a contradiction! Hence,
+	\begin{equation}
+		\det F(s) = 1 \qquad \forall s \in I\footnote{	Note that \( s_0 \in I \) is just a prescribed parameter value at which the initial data \( F(s_0) \) is given. It doesn't mean that the parameter \( s \) is supposed to be always greater or equal to \( s_0 \).}.
+		\label{eq:lecture-03-7}
+	\end{equation}
+
+
+	Now define
+	\begin{equation}
+		\alpha(s) = p_0 + \int_{s_0}^{s}T(u)\,du.
+		\label{eq:lecture-03-8}
+	\end{equation}
+	Then by the fundamental theorem of calculus,
+	\begin{equation}
+		\alpha'(s) = T(s).
+		\label{eq:lecture-03-9}
+	\end{equation}
+	And since \( \{T(s), N(s), B(s)\} \) constitutes an orthonormal basis at each parameter value \( s \in I \),
+	\begin{equation}
+		\|\alpha'(s)\| = \|T(s)\| = 1.
+		\label{eq:lecture-03-10}
+	\end{equation}
+	Thus the curve \( \alpha(s) \) defined by \eqref{eq:lecture-03-8} is arc-length parametrized, and hence regular.
+
+	Furthermore,
+	\begin{equation}
+		\alpha''(s) = T'(s) = \kappa(s)N(s); \qquad [\text{By \eqref{eq:lecture-03-3}}]
+		\label{eq:lecture-03-11}
+	\end{equation}
+	Since \( \|N(s)\| = 1 \) by orthonormality of the basis \( \{T(s), N(s), B(s)\} \), and \( \kappa(s) > 0 \) for all \( s \in I \), one obtains
+	\begin{equation}
+		\|\alpha''(s)\| = \kappa(s) \qquad \text{and} \qquad
+		\frac{\alpha''(s)}{\|\alpha''(s)\|} = N(s).
+		\label{eq:lecture-03-12}
+	\end{equation}
+	Hence, the curvature of \( \alpha(s) \) is indeed prescribed by \( \kappa(s) \) and its principal normal is the constructed vector \( N(s) \). Now, since \( \{T(s), N(s), B(s)\} \) constitutes an orthonormal system and \( \det F(s) = 1 \), one must have
+	\begin{equation}
+		B(s) = T(s) \wedge N(s).
+		\label{eq:lecture-03-13}
+	\end{equation}
+	So, the binormal of the curve \( \alpha(s) \) is the constructed vector \( B(s) \).
+
+	Finally, by \eqref{eq:lecture-03-3}, we have \( B'(s) = \tau(s)N(s) \), so the torsion of \( \alpha(s) \) is precisely the prescribed function \( \tau(s) \).
+
+	This proves existence and completes the fundamental theorem.
+\end{proof}

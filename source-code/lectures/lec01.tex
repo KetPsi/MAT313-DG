@@ -1,0 +1,292 @@
+\lecture_date{Oct 28, 2026}
+\chapter{Lecture 01}
+
+\section{Background discussion}
+\textbf{Convention.} A map is \emph{differentiable} if it has continuous derivatives of all orders at all points of its domain.
+
+A \textbf{parametrised differentiable curve} is a differentiable map
+\begin{equation}
+	\alpha: I \to \mathbb{R}^3
+	\label{eq:background-discussion-1}
+\end{equation}
+of an open interval\footnote{The word \emph{interval} is taken in a generalised sense, so that we do not exclude the cases \( a = -\infty \), \( b = \infty \).} \( I = (a,b) \) of  \( \mathbb{R} \) into \( \mathbb{R}^3 \).
+
+\begin{example}\label{ex:background-discussion-1}
+	The map
+	\begin{equation}
+		\alpha: \mathbb{R} \to \mathbb{R}^3 \quad \text{by} \quad \alpha(t) = (t^3, t^2), \quad \text{where} \quad t \in \mathbb{R}
+		\label{eq:background-discussion-2}
+	\end{equation}
+	is a parametrised differentiable curve. Here, \( x = t^3 \) and \( y = t^2 \). Eliminate \( t \) to obtain \( y^3 = x^2 \). Therefore, the curve has the following trace:
+
+	\begin{center}
+		\begin{tikzpicture}
+			\draw[->] (-3,0) -- (3,0) node[right] {$x$};
+			\draw[->] (0,-0.5) -- (0,3.5) node[above] {$y$};
+
+			\draw[blue, thick, domain=-1.45:1.45,
+				samples=200, smooth, variable=\t]
+			plot ({\t*\t*\t}, {\t*\t});
+
+			\fill (0,0) circle (1.5pt);
+			\node[below left] at (0,0) {$O$};
+
+			\node[blue, right] at (-2,2) {$y^3=x^2$};
+
+			\fill (1,1) circle (1.5pt);
+			\node[above left] at (1.2,1) {$(1,1)$};
+
+			\draw[->, red, thick] (1,1) -- ++(1.2,0.8) node[above] {$\vec{v}$};
+		\end{tikzpicture}
+	\end{center}
+
+	In this example, \( \alpha'(t)  = (3t^2, 2t) \). At \( t = t_0 \neq 0 \), the slope of the tangent line is \( m = \frac{2t_0}{3t_0^2} = \frac{2}{3t_0} \). And the tangent line goes through \( \alpha(t_0) = (t_0^3, t_0^2) \). Hence, the equation of the tangent at \( t = t_0 \) is
+	\begin{equation}
+		y - t_0^2 = \frac{2}{3t_0}\left(x - t_0^3\right).
+		\label{eq:background-discussion-3}
+	\end{equation}
+\end{example}
+
+\begin{definition}
+	Let \( \alpha: I \to \mathbb{R}^3 \) be a parametrised differentiable curve. For each \( t \in I \) where  \( \alpha'(t) \neq 0 \), there is a well-defined straight line which goes through \( \alpha(t) \) and contains the vector \( \alpha'(t) \). This line is called the \textbf{tangent line to \( \alpha \) at  \( t \)}. Any point \( t \) where  \( \alpha'(t) = 0 \) is a \textbf{singular point} of \( \alpha \).
+\end{definition}
+
+In \autoref{ex:background-discussion-1}, \( t = 0 \) is a singular point. We restrict our attention to curves without any singular points.
+
+\begin{definition}[Regular curve]\label{def:background-discussion-1}
+	A parametrised differentiable curve \( \alpha: I \to \mathbb{R}^3 \) is said to be \textbf{regular} if \( \alpha'(t) \neq 0 \) for all \( t \in I \).
+\end{definition}
+
+Given \( t \in I \), the arc length of a regular parametrised curve  \( \alpha: I \to \mathbb{R}^3 \) from the point \( t_0 \) is
+\begin{equation}
+	s(t) = \int_{t_0}^{t} \|\alpha'(u)\| du,
+	\label{eq:background-discussion-4}
+\end{equation}
+where
+\begin{equation}
+	\|\alpha'(u)\| = \sqrt{(x'(u))^2 + (y'(u))^2 + (z'(u))^2}
+	\label{eq:background-discussion-5}
+\end{equation}
+given that \( \alpha(u) = (x(u), y(u), z(u)) \), and so \( \alpha'(u) = (x'(u), y'(u), z'(u)) \).
+
+The arc length $s(t)$ is a differentiable function of $t$ on the domain \( I \). Indeed, \( \|\alpha'\| = \|\cdot\| \circ \alpha' \) is continuous, for being the composition of two continuous functions. Therefore, by the First Fundamental Theorem of Calculus,
+\begin{align}
+	s(t)           & = \int_{t_0}^{t} \|\alpha'(u)\| du \\
+	\implies s'(t) & = \|\alpha'(t)\|
+	.\end{align}
+
+It may well be the case that the parameter \( t \) itself is the arch length  \( s \), i.e.,  \( s = t \). Then  \( \frac{ds}{dt} = 1 = \|\alpha'(t)\| \). And so
+\begin{equation}
+	s = \int_{t_0}^{t} \|\alpha'(u)\| du = \int_{t_0}^{t} 1 du = t - t_0.
+	\label{eq:background-discussion-6}
+\end{equation}
+
+\section{The local theory of curves parametrised by arc length}
+Let \( \alpha: I = (a, b) \to \mathbb{R}^3 \) be a curve parametrised by arc length \( s \). We know that the speed is \( \|\alpha'(s)\| = 1 \). Hence, the acceleration is normal\footnote{\( \alpha(s) \cdot \alpha(s) = 1 \implies 2 \alpha''(s) \cdot \alpha'(s) = 0 \implies \alpha''(s) \perp \alpha'(s) \)} to the tangent vector at the point. This acceleration vector \( \alpha''(s) \) pulls the object and deviates it from the tangent line. If it were zero, the object would have travelled along the tangent line. The more the acceleration, i.e., the more \( \|\alpha''(s)\| \) is, the more the deviation of the trajectory of the object or curve from the tangent line at \( s \).
+
+\begin{figure}[ht]
+	\centering
+	\begin{tikzpicture}[scale=1.2, >=stealth]
+		\draw[thick, domain=-1.5:1.7, samples=100,
+			smooth, variable=\x]
+		plot ({\x}, {0.18*\x - 0.22*\x*\x});
+
+		\coordinate (P) at (0,0);
+
+		\draw[->, thick] (P) -- (2,0.36)
+		node[above] {$\alpha'(s)$};
+
+		\draw[->, thick] (P) -- (0.23,-1.28)
+		node[right] {$\alpha''(s)$};
+
+		\fill (P) circle (1.2pt);
+	\end{tikzpicture}
+	\label{fig:tangent-normal-acceleration}
+\end{figure}
+
+\begin{definition}[Curvature]\label{def:the-local-theory-of-curves-parametrised-by-arc-length-1}
+	Let \( \alpha: I \to \mathbb{R}^3 \) be a curve parametrised by arc length \( s \in I \). The number
+	\begin{equation}
+		\kappa(s) \coloneq \|\alpha''(s)\|
+		\label{eq:curvature-1}
+	\end{equation}
+	is called the \textbf{curvature of \( \alpha \)} at \( s \).
+\end{definition}
+
+\textbf{Orientation a la do Carmo.} The ambient space where the curves and surfaces are living in is \( \mathbb{R}^3 \). The curve \( \alpha(s) \) living in \( \mathbb{R}^3 \) has a velocity vector
+\begin{equation}
+	\alpha'(s) = \begin{bmatrix} x'(s)\\ y'(x)\\ z'(s) \end{bmatrix}.
+	\label{eq:the-local-theory-of-curves-parametrised-by-arc-length-1}
+\end{equation}
+
+To discuss the orientation of this curve, do Carmo reverses the direction of traversal as the parameter of the curve increase.
+
+Recall the curvature \( \kappa(s) \) of  \( \alpha \) at \( s \), given by \autoref{eq:curvature-1}. At points where \( \kappa(s) \neq 0 \), a unit vector  \( n(s) \) in the direction of \( \alpha''(s) \) is well-defined by the equation
+\begin{equation}
+	\alpha''(s) = \kappa(s) \cdot n(s).
+	\label{eq:the-local-theory-of-curves-parametrised-by-arc-length-2}
+\end{equation}
+
+From \( \alpha'(s) \cdot \alpha'(s) = 1 \), one obtains by differentiation \( \alpha''(s) \cdot \alpha'(s) = 0 \), and from \autoref{eq:the-local-theory-of-curves-parametrised-by-arc-length-2} one finds that \( n(s) \) is normal to  \( \alpha'(s) \). Indeed,
+\begin{equation}
+	n(s) \cdot \alpha'(s) = \frac{\alpha''(s)}{\kappa(s)} \alpha'(s) = 0.
+	\label{eq:the-local-theory-of-curves-parametrised-by-arc-length-3}
+\end{equation}
+
+\( n(s) \) is called the \textbf{normal vector at} \( s \).
+
+The plane determined by the unit tangent vector  \( \alpha'(s) \) and the normal vector \( n(s) \) is called the  \textbf{osculating plane}.
+
+\begin{definition}[Singular points of order \( 0 \) and  \( 1 \)]\label{def:the-local-theory-of-curves-parametrised-by-arc-length-2}
+	For the arc-parametrised curve \( \alpha(s) \), \( s \) is a \textbf{singular point of order \( 0 \)} if  \( \alpha'(s) = 0 \) and it is a  \textbf{singular point of order \( 1 \)} if \( \alpha''(s) = 0 \) with \( \alpha'(s) \neq 0 \).
+\end{definition}
+
+\begin{example}[Planar inflection curve]\label{ex:the-local-theory-of-curves-parametrised-by-arc-length-2}
+	The curve \( \alpha(t) = (t, t^3, 0) \) is an inflection curve lying in the \( xy \)-plane. Note that it's not arc-parametrised. In fact, to understand singular points of order \( 0 \) and \( 1 \), one doesn't need an arc-parametrised curve necessarily. In this example, \( \alpha'(t) = (1, 3t^2, 0) \) reflecting the fact that \( \alpha'(t) \neq 0 \). It means that the curve has no singular points of order \( 0 \). It is a regular curve. One also sees that \( \alpha''(t) = (0, 6t, 0) \) so that \( \alpha''(0) = (0, 0, 0) \), i.e., \( 0 \) is a singular point of order \( 1 \).
+\end{example}
+
+In what follows, we restrict ourselves to arc-parametrised curve (which is automatically regular) with no singular point of order \( 1 \).
+
+We shall denote by
+\begin{equation}
+	t(s) = \alpha'(s)
+	\label{eq:the-local-theory-of-curves-parametrised-by-arc-length-17}
+\end{equation}
+the unit tangent vector of \( \alpha \) at \( s \) so that
+\begin{equation}
+	t'(s) = \alpha''(s) = \kappa(s)n(s)
+	\label{eq:the-local-theory-of-curves-parametrised-by-arc-length-18}
+\end{equation}
+
+The unit vector
+\begin{equation}
+	t(s) \wedge\footnote{Discussion on wedge/cross product of two vectors in \( \mathbb{R}^3 \) can be found in \cite[11]{doCarmo}.} n(s) = b(s).
+	\label{eq:the-local-theory-of-curves-parametrised-by-arc-length-5}
+\end{equation}
+is normal to the osculating plane and is called \textbf{binormal vector} at \( s \).
+
+\begin{figure}[ht]
+	\centering
+	\begin{tikzpicture}[scale=1.2, >=stealth]
+		\coordinate (P) at (0,0);
+
+		\draw[thick] (-1,-0.35) .. controls (-0.6,0.3) and (-0.3,0.15) .. (P)
+		.. controls (0.6,-0.2) and (1.3,0.4) .. (2,0.65);
+
+		\draw[->, thick] (P) -- (0,1.7) node[above] {$b(s)$};
+		\draw[->, thick] (P) -- (1.4,1.1) node[above right] {$n(s)$};
+		\draw[->, thick] (P) -- (2,-0.7) node[right] {$t(s)$};
+
+		\fill (P) circle (1.2pt);
+	\end{tikzpicture}
+	\caption{The Frenet trihedron at \( s \).}
+\end{figure}
+
+\( b'(s) \) measures the extent with which the curve is pulled out of the osculating plane. If \( b'(s) = 0 \), the curve always stays on the osculating plane and is never pulled out off it.
+
+From \( b(s) = t(s) \wedge n(s) \), one has
+\begin{equation}
+	b'(s) = t'(s) \wedge n(s) + t(s) \wedge n'(s) = t(s) \wedge n'(s)
+	\label{eq:the-local-theory-of-curves-parametrised-by-arc-length-6}
+\end{equation}
+since \( t'(s) \) and \( n(s) \) are collinear.
+
+In other words, \( b'(s) \perp t(s) \). And \( b'(s) \) is perpendicular to \( b(s) \) itself. And the only way they are satisfied is \( b'(s) \) is parallel to \( n(s) \), i.e., \( b'(s) \parallel n(s) \). And it prompts us to write
+\begin{equation}
+	b'(s) = \tau(s) \cdot n(s)
+	\label{eq:the-local-theory-of-curves-parametrised-by-arc-length-7}
+\end{equation}
+for some function \( \tau(s) \).
+
+\begin{definition}[Torsion]\label{def:the-local-theory-of-curves-parametrised-by-arc-length-3}
+	Let \( \alpha: I \to \mathbb{R}^3 \) be a curve parametrised by arc length \( s \) such that \( \alpha''(s) \neq 0 \), \( s \in I \). The number \( \tau(s) \) defined by \( b'(s) = \tau(s)n(s) \) is called the \textbf{torsion of \( \alpha \)} at \( s \).
+\end{definition}
+
+\begin{remark}
+	If \( \alpha \) is a plane curve (i.e., \( \alpha(I) \) is contained in a plane), then the plane of the curve agrees with the osculating plane; hence \( \tau \equiv 0 \). Conversely, if \( \tau \equiv 0 \) (and \( \kappa \neq 0 \)) we have \( b'(s) = 0 \), so that
+	\begin{equation}
+		b(s) = b_0 = \text{constant}.
+		\label{eq:the-local-theory-of-curves-parametrised-by-arc-length-8}
+	\end{equation}
+
+	And therefore,
+	\begin{equation}
+		(\alpha(s) \cdot b_0)' = \alpha'(s) \cdot b_0 = 0
+		\label{eq:the-local-theory-of-curves-parametrised-by-arc-length-9}
+	\end{equation}
+	since \( b(s) \) is normal to \( \alpha'(s) = t(s) \).
+
+	This implies
+	\begin{equation}
+		\alpha(s) \cdot b_0 = \text{constant}, \quad \forall s \in I.
+		\label{eq:the-local-theory-of-curves-parametrised-by-arc-length-10}
+	\end{equation}
+
+	We have \( \alpha(s) \cdot b_0 = d = \text{some constant} \) for all \( s \in I \). For an arbitrary reference point \( s_0 \in I \), \( [\alpha(s) - \alpha(s_0)] \cdot b_0 = 0 \) meaning that the vector joining any two points on the curve \( \alpha(s) \) will always be perpendicular to \( b_0 \). This means that the curve \( \alpha(s) \) lies strictly in a plane perpendicular to \( b_0 \).
+
+	Note that \( \kappa \neq 0 \) is essential throughout as
+	\begin{equation}
+		n(s) = \frac{\alpha''(s)}{\kappa(s)}
+		\label{eq:the-local-theory-of-curves-parametrised-by-arc-length-11}
+	\end{equation}
+	if \( \kappa(s) = 0 \) anywhere \( n(s) \) ceases to exist and since \( b(s) = t(s) \wedge n(s) \), the existence of the constant vector \( b_0 \) collapses.
+\end{remark}
+
+\textbf{Summary.} To each value of the parameter \( s \), we have associated three orthogonal unit vectors \( t(s), n(s), b(s) \). The trihedron thus formed is referred to as the \textbf{Frenet trihedron} at \( s \). The derivatives \( t'(s) = \kappa(s)n(s) \), \( b'(s) = \tau(s)n(s) \) of the vectors \( t(s) \) and \( b(s) \), when expressed in the basis \( \{t,n,b\} \), yield geometric entities curvature \( \kappa \) and torsion \( \tau \) which give us information about the behaviour of \( \alpha \) in the neighbourhood of \( s \).
+
+Let us now compute \( n'(s) \) using \( n(s) = b(s) \wedge t(s) \).
+\begin{align}
+	n'(s) & = b'(s) \wedge t(s) + b(s) \wedge t'(s)                   \\
+	      & = \tau(s)(n(s) \wedge t(s)) + \kappa(s)(b(s) \wedge n(s)) \\
+	      & = \tau(s)(-b(s)) + \kappa(s)(-t(s))                       \\
+	      & = -\tau(s)b(s) - \kappa(s)t(s).
+	\label{eq:the-local-theory-of-curves-parametrised-by-arc-length-12}
+\end{align}
+Here, we have used \( b'(s) = \tau(s)n(s) \) and \( t'(s) = \kappa(s)n(s) \).
+
+We thus have \textbf{Frenet formulae}
+\begin{equation}
+	\boxed{
+		\begin{aligned}
+			t'(s) & = \kappa(s)n(s)                \\
+			n'(s) & = -\tau(s)b(s) - \kappa(s)t(s) \\
+			b'(s) & = \tau(s)n(s)
+		\end{aligned}
+	}
+	\label{eq:the-local-theory-of-curves-parametrised-by-arc-length-13}
+\end{equation}
+
+The \( tb \) plane is called \textbf{rectifying plane} and the \( nb \) plane is called the \textbf{normal plane}. The line that contains \( n(s) \) and passes through \( \alpha(s) \) is called the \textbf{principal normal}. And the line that contains \( b(s) \) and passes through \( \alpha(s) \) is called the \textbf{binormal}.
+
+The inverse \( R = \frac{1}{\kappa} \) of the curvature is called the \textbf{radius of curvature} at \( s \).
+
+Now, let us get back to the orientation discussion of the curve \( \alpha(s) \). As \( -s \) increases the original parameter \( s \) decreases. Define
+\begin{equation}
+	\beta(-s) = \alpha(s).
+	\label{eq:the-local-theory-of-curves-parametrised-by-arc-length-14}
+\end{equation}
+so that
+\begin{equation}
+	\beta'(-s) = \frac{d\beta}{d(-s)}(-s) = \frac{d\alpha(s)}{d(-s)} = -\frac{d\alpha(s)}{ds} = -\alpha'(s).
+	\label{eq:the-local-theory-of-curves-parametrised-by-arc-length-15}
+\end{equation}
+
+And
+\begin{align}
+	\beta''(-s) & = \frac{d\beta'(-s)}{d(-s)} = \frac{d}{d(-s)}(-\alpha'(s)) \\
+	            & = \frac{d}{ds}(\alpha'(s)) = \alpha''(s).
+\end{align}
+Therefore,
+\begin{equation}
+	\beta''(-s) = \alpha''(s).
+	\label{eq:the-local-theory-of-curves-parametrised-by-arc-length-16}
+\end{equation}
+
+Therefore, \( \alpha'(s) \) changes sign if the orientation of the curve reverses while \( \alpha''(s) \) and hence curvature remains invariant under orientation reversal of the curve.
+
+\begin{theorem}[Fundamental theorem of the local theory of curves]\label{thm:fundamental-theorem-of-the-local-theory-of-curves}
+	Given differentiable functions \( \kappa(s) > 0 \) (recall \( \kappa(s) = \|\alpha''(s)\| \) so that \( \kappa(s) \geq 0 \) and \( \kappa(s) = 0 \) is not allowed as \( n(s) \) is defined through \( n(s) = \frac{\alpha''(s)}{\kappa(s)} \)) and \( \tau(s) \), \( s \in I \), there exists a regular parametrised curve \( \alpha: I \to \mathbb{R}^3 \) such that \( s \) is the arc length, \( \kappa(s) \) is the curvature, and \( \tau(s) \) is the torsion of \( \alpha \). (The regular parametrised curve here is actually arc length parametrised which is automatically regular---the existence of such an arc length parametrised curve is claimed in the fundamental theorem). Moreover, any other curve \( \widetilde{\alpha} \) satisfying the same conditions, differs from \( \alpha \) by a ``rigid motion''; that is there exists an \nameref{def:orthogonal-linear-transformation} \( \rho \) of \( \mathbb{R}^3 \), with positive determinant, and a vector \( c \) such that \( \widetilde{\alpha} = \rho \circ \alpha + c \).
+\end{theorem}
+
+In the next class, we shall prove the fundamental theorem of local theory of curves.
+

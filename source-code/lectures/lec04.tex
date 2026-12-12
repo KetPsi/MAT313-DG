@@ -1,0 +1,487 @@
+\lecture_date{Nov 9, 11 2026}
+\chapter{Lecture 04}
+\section{The local canonical form}
+The key idea is to fix the Frenet tripod at one point and use it as a coordinate system for the nearby curve:
+
+Let \( \alpha: I \to \mathbb{R}^3 \) be a curve parametrised by arc length without singular points of order \( 1 \). Then, \( \kappa \) is a differentiable function with \( \kappa(s_0) > 0 \). By continuity of \( \kappa \), we have \( \kappa > 0 \) in a neighborhood of \( s_0 \), so that the Frenet frame is defined there. Put \( h = s - s_0 \) and write
+\begin{equation}
+	\widetilde{\alpha}(h) = \alpha(s_0 + h).
+	\label{eq:l04-reparametrisation}
+\end{equation}
+Then
+\begin{equation}
+	\widetilde{\alpha}'(h) = \alpha'(s_0 + h)\frac{d}{dh}(s_0 + h) = \alpha'(s_0 + h).\label{eq:l04-reparametrisation-derivative}
+\end{equation}
+Thus \( \|\widetilde{\alpha}'(h)\| = 1 \), since \( \|\alpha'(s)\| = 1 \) as \( \alpha \) is arc-parametrised.
+
+Write \( p_0 = \alpha(0) \) (we dropped the tilde and we'll be denoting \( s \) by \( h \) from now on), and
+\begin{equation}
+	T_0 = T(0), \qquad N_0 = N(0), \qquad B_0 = B(0).\label{eq:l04-frame-at-zero}
+\end{equation}
+
+Now we wish to take \( p_0 \) as the new origin and \( T_0, N_0, B_0 \) as the positive \( x, y, z \) directions, respectively. Equivalently, we seek an orientation-preserving rigid motion that takes \( p_0 \) to the origin \( O \) and aligns the Frenet frame \( \{T_0, N_0, B_0\} \) with the standard basis \( \{e_1, e_2, e_3\} \).
+
+To construct this rigid motion, we consider two tripods: the ``source tripod'' \( \{T_0, N_0, B_0\} \), located at \( p_0 = \alpha(0) \), and the ``destination tripod'' \( \{e_1, e_2, e_3\} \), located at the origin \( O \).
+
+In the \hyperref[proof:uniqueness-of-fundamental-theorem]{uniqueness proof of fundamental theorem}, the source tripod \( \{\overline T_0, \overline N_0, \overline B_0\} \) was transported to the destination tripod \( \{T_0, N_0, B_0\} \) by a rigid motion whose rotation part \( \rho \) was represented by the matrix \( R \), with \( R = F_0\overline F_0^{\mathsf T} \), where \( F_0 = \begin{bmatrix}T_0 & N_0 & B_0 \end{bmatrix} \) and \( \overline F_0 = \begin{bmatrix} \overline T_0 & \overline N_0 & \overline B_0 \end{bmatrix} \) are \( 3 \times 3 \) orthogonal matrices with unit determinant. There, \( \rho(\overline T_0) = T_0 \), \( \rho(\overline N_0) = N_0 \), \( \rho(\overline B_0) = B_0 \), with \( M(\overline\alpha(s)) = \alpha(s) \).
+
+\begin{figure}[ht]
+	\centering
+
+	%---------------------------------------
+	% Source tripod (LEFT)
+	%---------------------------------------
+	\begin{subfigure}[b]{0.47\textwidth}
+		\centering
+		\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+			%uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+
+			%Curve Lines [id:da8809563571860026] 
+			\draw    (361.35,195.76) .. controls (323.07,160.94) and (322.87,134.42) .. (359.21,104.64) .. controls (395.54,74.87) and (389.93,117.01) .. (379.93,117.01) ;
+			%Straight Lines [id:da4679730994448138] 
+			\draw    (332.51,146.88) -- (391.93,146.88) ;
+			\draw [shift={(393.93,146.88)}, rotate = 180] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+			%Straight Lines [id:da9781861699032488] 
+			\draw    (332.51,146.88) -- (332.51,84.21) ;
+			\draw [shift={(332.51,82.21)}, rotate = 90] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+			%Straight Lines [id:da6117048974003612] 
+			\draw    (332.51,146.88) -- (299.44,179.14) ;
+			\draw [shift={(298,180.54)}, rotate = 315.7] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+
+			% Text Node
+			\draw (285.9,181.99) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle e_{1} \)};
+			% Text Node
+			\draw (395.5,139.99) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle e_{2} \)};
+			% Text Node
+			\draw (326.7,69.19) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle e_{3} \)};
+			% Text Node
+			\draw (275.9,137.59) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle \beta( 0) = O \)};
+			% Text Node
+			\draw (369.9,80.79) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle \beta( S) \)};
+		\end{tikzpicture}
+		\caption{Destination tripod \( \{e_1, e_2, e_3\} \) located at the origin \( O \)}
+		\label{fig:source-tripod}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.47\textwidth}
+		\centering
+		\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+			%uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+
+			%Curve Lines [id:da9036870404136684] 
+			\draw    (485.67,156.49) .. controls (508.35,109.98) and (533.75,102.35) .. (572.53,128.87) .. controls (611.3,155.4) and (569.27,161.84) .. (566.47,152.24) ;
+			%Straight Lines [id:da6076188054507161] 
+			\draw    (524.5,115.09) -- (541.17,172.13) ;
+			\draw [shift={(541.73,174.05)}, rotate = 253.71] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+			%Straight Lines [id:da18566896415722067] 
+			\draw    (524.5,115.09) -- (584.65,97.51) ;
+			\draw [shift={(586.57,96.95)}, rotate = 163.71] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+			%Straight Lines [id:da5150267255464204] 
+			\draw    (524.5,115.09) -- (484.25,92.4) ;
+			\draw [shift={(482.51,91.42)}, rotate = 29.41] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+
+			% Text Node
+			\draw (585.1,152.79) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle \alpha( s) \)};
+			% Text Node
+			\draw (533.5,176.39) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle N_{0} \)};
+			% Text Node
+			\draw (588.3,85.99) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle T_{0} \)};
+			% Text Node
+			\draw (463.9,81.99) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle B_{0} \)};
+			% Text Node
+			\draw (510.7,91.99) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle \alpha( 0) = p_{0} \)};
+
+
+		\end{tikzpicture}		\caption{Source tripod \( \{T_0, N_0, B_0\} \) located at \( p_0 = \alpha(0) \)}
+		\label{fig:destination-tripod}
+	\end{subfigure}
+	\label{fig:source-destination-tripods}
+\end{figure}
+
+In the present case, \( M(p_0) = O \), and
+\begin{equation}
+	\rho(T_0) = e_1, \qquad \rho(N_0) = e_2, \qquad \rho(B_0) = e_3.\label{eq:l04-rotation-basis}
+\end{equation}
+And so the rotation matrix \( R = F_0^{\mathsf T} \), simply with \( F_0 = \begin{bmatrix}T_0 & N_0 & B_0 \end{bmatrix} \) (unbarred). For our present purpose, we denote the matrix \( F_0 \) by \( S \), so that
+\begin{equation}
+	R = S^{\mathsf T}, \qquad \text{where }S = \begin{bmatrix}T_0 & N_0 & B_0 \end{bmatrix}.\label{eq:l04-rotation-matrix}
+\end{equation}
+We will call \( \beta(s) \), with \( \beta(0) = O \), the ``normalized curve'' defined by
+\begin{equation}
+	\beta(s) = M(\alpha(s)) = \begin{bmatrix}x(s)\\y(s)\\z(s)\end{bmatrix}.\label{eq:l04-normalized-curve}
+\end{equation}
+
+We first rotate about \( p_0 = \alpha(0) \) and then translate it to the origin:
+\begin{equation}
+	R_{p_0}(x) = p_0 + \rho(x - p_0).\label{eq:l04-rotation-about-p0}
+\end{equation}
+Thus \( \xi_1(s) = p_0 + \rho(\alpha(s) - p_0) \) (rotate about \( p_0 \)), and
+\begin{equation}
+	\begin{aligned}
+		\beta(s) & = \xi_1(s) - p_0 \qquad(\text{translate by \( -p_0 \)}) \\
+		         & = p_0 + \rho(\alpha(s) - p_0) - p_0 = \rho(\alpha(s) - p_0)
+		.\end{aligned}
+	\label{eq:l04-beta-rotation}
+\end{equation}
+Now, \( x(s) = \langle\beta(s), e_1\rangle = \langle\rho(\alpha(s) - p_0), \rho(T_0)\rangle = \langle\alpha(s) - p_0, T_0\rangle \), because \( \rho \) is orthogonal. Similarly, \( y(s) = \langle\alpha(s) - p_0, N_0\rangle \) and \( z(s) = \langle\alpha(s) - p_0, B_0\rangle \). Together,
+\begin{equation}
+	\begin{bmatrix}x(s)\\y(s)\\z(s)\end{bmatrix} =
+	\begin{bmatrix}\langle\alpha(s) - p_0, T_0\rangle\\\langle\alpha(s) - p_0, N_0\rangle\\\langle\alpha(s) - p_0, B_0\rangle\end{bmatrix}.\label{eq:l04-normalized-coordinates}
+\end{equation}
+We have
+\begin{equation}
+	\alpha'(s) = T(s), \qquad \alpha''(s) = T'(s) = \kappa(s)N(s), \label{eq:l04-first-second-derivatives}
+\end{equation}
+and
+\begin{equation}
+	N'(s) = -\tau(s)B(s) - \kappa(s)T(s).\label{eq:l04-normal-derivative}
+\end{equation}
+Now, differentiate \( \alpha''(s) = \kappa(s)N(s) \) given by \autoref{eq:l04-first-second-derivatives} to obtain
+\[
+	\begin{aligned}
+		\alpha'''(s) & = \frac{d}{ds}\bigl(\kappa(s)N(s)\bigr) = \kappa'(s)N(s) + \kappa(s)N'(s) \\
+		             & = \kappa'(s)N(s) + \kappa(s)[-\tau(s)B(s) - \kappa(s)T(s)] \\
+		             & = -[\kappa(s)]^2T(s) + \kappa'(s)N(s) - \kappa(s)\tau(s)B(s).
+	\end{aligned}
+\]
+Set
+\begin{equation}
+	\kappa_0 = \kappa(0), \qquad \kappa_0' = \kappa'(0), \qquad \tau_0 = \tau(0).\label{eq:l04-initial-curvature-torsion}
+\end{equation}
+Evaluating after differentiation gives
+\begin{equation}
+	\begin{aligned}
+		\alpha'(0) & = T_0, \\
+		\alpha''(0) & = \kappa_0N_0, \\
+		\alpha'''(0) & = -\kappa_0^2T_0 + \kappa_0'N_0 - \kappa_0\tau_0B_0.
+	\end{aligned}\label{eq:l04-derivatives-at-zero}
+\end{equation}
+
+\textbf{Taylor expansion with integral remainder.} We write
+\[
+	\alpha(s) = \alpha(0) + s\alpha'(0) + \frac{s^2}{2}\alpha''(0) + \frac{s^3}{6}\alpha'''(0) + r_3(s),
+\]
+with \( \frac{\|r_3(s)\|}{|s|^3} \to 0 \).
+
+\textbf{Remainder calculation.} By integration by parts,
+\begin{equation}
+	\begin{aligned}
+		\frac12\int_0^s(s - u)^2\alpha'''(u)\,du
+		 & = \left[\frac{(s - u)^2}{2}\alpha''(u)\right]_0^s + \int_0^s(s - u)\alpha''(u)\,du \\
+		 & = -\frac{s^2}{2}\alpha''(0) + \left[(s - u)\alpha'(u)\right]_0^s + \int_0^s\alpha'(u)\,du \\
+		 & = -\frac{s^2}{2}\alpha''(0) - s\alpha'(0) + \alpha(s) - \alpha(0) \\
+		 & = -\frac{s^2}{2}\alpha''(0) - s\alpha'(0) + \alpha(s) - p_0.
+	\end{aligned}\label{eq:l04-integral-remainder-preparation}
+\end{equation}
+Now,
+\begin{equation}
+	r_3(s) = \frac16\int_0^s(s - u)^3\alpha^{(4)}(u)\,du.\label{eq:l04-integral-remainder}
+\end{equation}
+Since
+\begin{equation}
+	\frac{d}{du}\left[\frac{(s - u)^3}{6}\right] = -\frac{(s - u)^2}{2}, \label{eq:l04-kernel-derivative}
+\end{equation}
+integration by parts gives
+\[
+	\begin{aligned}
+		r_3(s) & = \left[\frac{(s - u)^3}{6}\alpha'''(u)\right]_0^s + \frac12\int_0^s(s - u)^2\alpha'''(u)\,du \\
+		       & = -\frac{s^3}{6}\alpha'''(0) - \frac{s^2}{2}\alpha''(0) - s\alpha'(0) + \alpha(s) - p_0,
+	\end{aligned}
+\]
+since
+\begin{equation}
+	\alpha(0) = p_0.\label{eq:l04-alpha-zero}
+\end{equation}
+Thus,
+\begin{equation}
+	\begin{gathered}
+		\alpha(s) = p_0 + s\alpha'(0) + \frac{s^2}{2}\alpha''(0) + \frac{s^3}{6}\alpha'''(0) + r_3(s), \\
+		\text{with } r_3(s) = -\frac{s^3}{6}\alpha'''(0) - \frac{s^2}{2}\alpha''(0) - s\alpha'(0) + \alpha(s) - p_0.
+	\end{gathered}\label{eq:l04-taylor-with-remainder}
+\end{equation}
+
+\textbf{Remainder estimate.} Recall \( r_3(s) = \frac16\int_0^s(s - u)^3\alpha^{(4)}(u)\,du \). Substitute \( u = sv \) (so \( u = 0 \) corresponds to \( v = 0 \) and \( u = s \) corresponds to \( v = 1 \)). Then \( r_3(s) = \frac{s^4}{6}\int_0^1(1 - v)^3\alpha^{(4)}(sv)\,dv \). Since \( \alpha \) is smooth, take \( C_4 \) to be a bound for \( \|\alpha^{(4)}\| \) on a small closed interval about zero. Now,
+\begin{equation}
+	\begin{aligned}
+		\|r_3(s)\| & = \frac{|s|^4}{6}\left\|\int_0^1(1 - v)^3\alpha^{(4)}(sv)\,dv\right\| \\
+		           & \le \frac{|s|^4}{6}\int_0^1(1 - v)^3\|\alpha^{(4)}(sv)\|\,dv \\
+		           & \le \frac{C_4|s|^4}{6}\int_0^1(1 - v)^3\,dv = \frac{C_4|s|^4}{24}.
+	\end{aligned}\label{eq:l04-remainder-bound}
+\end{equation}
+In particular,
+\begin{equation}
+	\frac{\|r_3(s)\|}{|s|^3} \le \frac{C_4|s|}{24} \longrightarrow 0.\label{eq:l04-remainder-vanishing}
+\end{equation}
+Now \autoref{eq:l04-taylor-with-remainder} reads off as
+\[
+	\begin{aligned}
+		\alpha(s) - p_0 & = s\alpha'(0) + \frac{s^2}{2}\alpha''(0) + \frac{s^3}{6}\alpha'''(0) + r_3(s) \\
+		              & = sT_0 + \frac{\kappa_0s^2}{2}N_0 + \frac{s^3}{6}(-\kappa_0^2T_0 + \kappa_0'N_0 - \kappa_0\tau_0B_0) + r_3(s)
+		.\end{aligned}
+\]
+by applying \autoref{eq:l04-derivatives-at-zero}. Hence,
+\begin{equation}
+	\alpha(s) - p_0 = \left(s - \frac{\kappa_0^2s^3}{6}\right)T_0 + \left(\frac{\kappa_0s^2}{2} + \frac{\kappa_0's^3}{6}\right)N_0 - \frac{\kappa_0\tau_0s^3}{6}B_0 + r_3(s).\label{eq:l04-alpha-expanded}
+\end{equation}
+Apply \( \rho \) on \autoref{eq:l04-alpha-expanded} and then apply \autoref{eq:l04-beta-rotation}:
+\begin{equation}
+	\begin{aligned}
+		\beta(s) = \rho(\alpha(s) - p_0)
+		 & = \left(s - \frac{\kappa_0^2s^3}{6}\right)\rho(T_0) + \left(\frac{\kappa_0s^2}{2} + \frac{\kappa_0's^3}{6}\right)\rho(N_0) \\
+		 & \quad - \frac{\kappa_0\tau_0s^3}{6}\rho(B_0) + \rho(r_3(s)) \\
+		 & = \left(s - \frac{\kappa_0^2s^3}{6}\right)e_1 + \left(\frac{\kappa_0s^2}{2} + \frac{\kappa_0's^3}{6}\right)e_2 - \frac{\kappa_0\tau_0s^3}{6}e_3 + \rho(r_3(s)).
+	\end{aligned}\label{eq:l04-beta-expanded}
+\end{equation}
+Define \( r_x, r_y, r_z \) to be the components of the rotated remainder:
+\begin{equation}
+	\rho(r_3(s)) = r_x(s)e_1 + r_y(s)e_2 + r_z(s)e_3.\label{eq:l04-remainder-components}
+\end{equation}
+Then \( r_x(s) = \langle\rho(r_3(s)), e_1\rangle = \langle r_3(s), T_0\rangle \), but \( |r_x(s)| = |\langle r_3(s), T_0\rangle| \le \|\rho(r_3(s))\| = \|r_3(s)\| \). Similarly,
+\begin{equation}
+	|r_y(s)| \le \|r_3(s)\|, \qquad |r_z(s)| \le \|r_3(s)\|.\label{eq:l04-component-bounds}
+\end{equation}
+Hence, we can rewrite \autoref{eq:l04-beta-expanded} as \( \beta(s) = \bigl(s - \frac{\kappa_0^2s^3}{6} + r_x(s)\bigr)e_1 + \bigl(\frac{\kappa_0s^2}{2} + \frac{\kappa_0's^3}{6} + r_y(s)\bigr)e_2 + \bigl(-\frac{\kappa_0\tau_0s^3}{6} + r_z(s)\bigr)e_3 \). From \autoref{eq:l04-normalized-curve}, one obtains the \emph{canonical form}
+\begin{equation}
+	\boxed{\begin{gathered}
+			x(s) = s - \frac{\kappa_0^2}{6}s^3 + r_x(s), \\
+			y(s) = \frac{\kappa_0}{2}s^2 + \frac{\kappa_0'}{6}s^3 + r_y(s), \\
+			z(s) = -\frac{\kappa_0\tau_0}{6}s^3 + r_z(s), \qquad |r_i(s)| \le \frac{C_4|s|^4}{24}\quad(i = x, y, z).
+		\end{gathered}}\label{eq:l04-canonical-form}
+\end{equation}
+
+\textbf{Using the same remainders as in the plane calculation.} Recall that the \( tb \)-plane is called the \emph{rectifying plane} and the \( tn \)-plane is called the \emph{osculating plane}. In the normalized coordinates (the frame being \( \{e_1, e_2, e_3\} \)), the rectifying plane is the \( e_1e_3 \)-plane, i.e., the \( y = 0 \) plane, and the osculating plane is the \( e_1e_2 \)-plane, i.e., the \( z = 0 \) plane. From \autoref{eq:l04-canonical-form}, one then obtains
+\begin{equation}
+	\frac{y(s)}{s^2} = \frac{\kappa_0}{2} + \frac{\kappa_0'}{6}s + \frac{r_y(s)}{s^2} \longrightarrow \frac{\kappa_0}{2} > 0, \qquad
+	\frac{z(s)}{s^3} = -\frac{\kappa_0\tau_0}{6} + \frac{r_z(s)}{s^3} \longrightarrow -\frac{\kappa_0\tau_0}{6}.\label{eq:l04-coordinate-limits}
+\end{equation}
+Thus \( y(s) > 0 \) for all sufficiently small \( s \ne 0 \), on both sides of zero. If \( \tau_0 \ne 0 \), \( z(s) \) changes sign at \( s = 0 \) because \( s^3 \) changes sign. In \cite{doCarmo}'s convention, negative torsion gives a crossing toward the positive binormal side, and positive torsion gives a crossing toward the negative binormal side.
+
+\begin{figure}[ht]
+	\centering
+
+	\begin{subfigure}[b]{0.47\textwidth}
+		\centering
+		\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+
+		\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+			%uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+
+			%Curve Lines [id:da6692203063971526] 
+			\draw    (240.21,129.03) .. controls (261.81,162.05) and (252.42,179.83) .. (215.29,204.64) ;
+			\draw [shift={(238.84,126.99)}, rotate = 56.29] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+			%Straight Lines [id:da45586942893038784] 
+			\draw    (215.29,204.64) -- (275.82,171.87) ;
+			\draw [shift={(277.58,170.92)}, rotate = 151.57] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+			%Straight Lines [id:da6190388346387183] 
+			\draw    (215.29,204.64) -- (169.38,166.94) ;
+			\draw [shift={(167.83,165.67)}, rotate = 39.4] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+			%Straight Lines [id:da24163850298473755] 
+			\draw    (215.29,204.64) -- (215.74,143.31) ;
+			\draw [shift={(215.75,141.31)}, rotate = 90.42] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+			%Straight Lines [id:da5604259288306829] 
+			\draw [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=0.3 ]   (215.52,247.66) -- (215.52,172.97) ;
+			\draw [shift={(215.52,249.66)}, rotate = 270] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=0.3 ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+			%Curve Lines [id:da8454716010654857] 
+			\draw [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=0.3 ]   (215.29,204.64) .. controls (173.92,226.9) and (176.47,193.43) .. (186.29,195.34) ;
+
+			% Text Node
+			\draw (268.57,155.99) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle e_{1} = T \)};
+			% Text Node
+			\draw (151.5,151.66) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle e_{2} = N \)};
+			% Text Node
+			\draw (200.03,127.19) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle e_{3} = B \)};
+		\end{tikzpicture}
+		\caption{Negative torsion}
+		\label{fig:neg-torsion}
+	\end{subfigure}
+	\hfill
+
+	\begin{subfigure}[b]{0.47\textwidth}
+		\centering
+		\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+
+		\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+			%uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+
+			%Straight Lines [id:da2869343303573575] 
+			\draw    (417.62,189.64) -- (478.16,156.87) ;
+			\draw [shift={(479.92,155.92)}, rotate = 151.57] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+			%Straight Lines [id:da10990139714468683] 
+			\draw    (417.62,189.64) -- (371.71,151.94) ;
+			\draw [shift={(370.17,150.67)}, rotate = 39.4] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+			%Straight Lines [id:da9399870483310898] 
+			\draw    (417.62,189.64) -- (418.07,128.31) ;
+			\draw [shift={(418.08,126.31)}, rotate = 90.42] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+			%Straight Lines [id:da09450205932767086] 
+			\draw [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=0.3 ]   (417.85,226.99) -- (417.85,157.97) ;
+			\draw [shift={(417.85,228.99)}, rotate = 270] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=0.3 ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+			%Curve Lines [id:da20370318238681961] 
+			\draw    (364.34,183.58) .. controls (377.07,203.74) and (396.83,204.84) .. (418.03,189.21) ;
+			\draw [shift={(363.18,181.66)}, rotate = 58.92] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+			%Curve Lines [id:da4621775410334079] 
+			\draw [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=0.3 ]   (418.03,189.21) .. controls (455.51,158.99) and (414.14,148.61) .. (414.22,158.71) ;
+
+			% Text Node
+			\draw (353.5,133.99) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle e_{2} = N \)};
+			% Text Node
+			\draw (405.37,108.86) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle e_{3} = B \)};
+			% Text Node
+			\draw (469.9,140.33) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle e_{1} = T \)};
+
+
+		\end{tikzpicture}
+		\caption{Positive torsion}
+		\label{fig:pos-torsion}
+	\end{subfigure}
+
+	\label{fig:pos-neg-torsion}
+\end{figure}
+
+In our normalized coordinates, the tangent line is the \( x \)-axis, i.e., \( e_1 \). The plane \( P_s \) contains \( \beta(s) = (x(s), y(s), z(s)) \) and \( (x(s), 0, 0) \).
+\begin{center}
+	\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+
+	\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+		%uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+
+		%Shape: Parallelogram [id:dp0001345038594326997] 
+		\draw  [fill={rgb, 255:red, 156; green, 150; blue, 150 }  ,fill opacity=0.69 ][line width=0.75]  (423.4,139.97) -- (353.58,139.97) -- (436.11,199.57) -- (505.93,199.57) -- cycle ;
+		%Straight Lines [id:da9622513920792898] 
+		\draw [line width=0.75]    (395.14,170.7) -- (395.14,76.27) ;
+		\draw [shift={(395.14,74.27)}, rotate = 90] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-1.97) .. controls (4.17,-0.84) and (1.99,-0.18) .. (0,0) .. controls (1.99,0.18) and (4.17,0.84) .. (6.56,1.97)   ;
+		%Straight Lines [id:da3141287150125358] 
+		\draw [line width=0.75]    (395.14,170.7) -- (519.38,170.7) ;
+		\draw [shift={(521.38,170.7)}, rotate = 180] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-1.97) .. controls (4.17,-0.84) and (1.99,-0.18) .. (0,0) .. controls (1.99,0.18) and (4.17,0.84) .. (6.56,1.97)   ;
+		%Straight Lines [id:da5478084075179045] 
+		\draw [line width=0.75]    (395.14,170.7) -- (339.11,203.36) ;
+		\draw [shift={(337.39,204.37)}, rotate = 329.76] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-1.97) .. controls (4.17,-0.84) and (1.99,-0.18) .. (0,0) .. controls (1.99,0.18) and (4.17,0.84) .. (6.56,1.97)   ;
+		%Straight Lines [id:da8017598674548404] 
+		\draw [line width=0.75]  [dash pattern={on 4.5pt off 4.5pt}]  (451.17,138.04) -- (395.14,170.7) ;
+		\draw [shift={(452.9,137.03)}, rotate = 149.76] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (6.56,-1.97) .. controls (4.17,-0.84) and (1.99,-0.18) .. (0,0) .. controls (1.99,0.18) and (4.17,0.84) .. (6.56,1.97)   ;
+		%Straight Lines [id:da5027401178272561] 
+		\draw [color={rgb, 255:red, 225; green, 48; blue, 48 }  ,draw opacity=1 ][line width=0.75]    (353.58,139.97) -- (436.11,199.57) ;
+
+		% Text Node
+		\draw (526.18,163.99) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle e_{1} \)};
+		% Text Node
+		\draw (388.58,58.19) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle e_{2} \)};
+		% Text Node
+		\draw (325.18,202.59) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle e_{3} \)};
+		% Text Node
+		\draw  [draw opacity=0][fill={rgb, 255:red, 255; green, 255; blue, 255 }  ,fill opacity=0.41 ]  (375.28, 155.49) circle [x radius= 9.92, y radius= 9.92]   ;
+		\draw (367.78,148.99) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle Q_{s} \)};
+		% Text Node
+		\draw (437.18,177.19) node [anchor=north west][inner sep=0.75pt]  [font=\tiny] [align=left] {\( \displaystyle P_{s} \)};
+	\end{tikzpicture}
+\end{center}
+
+The line \( Q_s \) with direction \( (0, y(s), z(s)) \) lies in the \( P_s \)-plane. But since its \( x \)-coordinate is \( 0 \), the line lies in the \( YZ \)-plane; i.e., the plane \( P_s \) intersects the \( YZ \)-plane at the line \( Q_s \). In fact, the \( P_s \)-plane is the one that contains the tangent vector \( e_1 \) at the origin and a nearby point \( \beta(s) \) of the normalized curve. Now, \( y(s) > 0 \) for small \( s \ne 0 \). Dividing \( Q_s \) by \( y(s) \) changes its length, not its direction. Thus,
+\begin{equation}
+	P_s = \operatorname{span}\left\{e_1, \left(0, 1, \frac{z(s)}{y(s)}\right)\right\}.\label{eq:l04-secant-plane-span}
+\end{equation}
+So, looking along the \( x \)-axis, the cross-section of \( P_s \) is the line \( Q_s \) with slope
+\begin{equation}
+	c(s) = \frac{z(s)}{y(s)}.\label{eq:l04-cross-section-slope}
+\end{equation}
+The canonical form gives \( \frac{y(s)}{s^2} \to \frac{\kappa_0}{2} > 0 \) and \( \frac{z(s)}{s^3} \to -\frac{\kappa_0\tau_0}{6} \), as given by \autoref{eq:l04-coordinate-limits}. Therefore,
+\begin{equation}
+	c(s) = \frac{z(s)}{y(s)} = s\,\frac{z(s)/s^3}{y(s)/s^2}.\label{eq:l04-slope-ratio}
+\end{equation}
+From \autoref{eq:l04-coordinate-limits}, one obtains \( \dfrac{z(s)/s^3}{y(s)/s^2} \to -\dfrac{\tau_0}{3} \) as \( s \to 0 \), so that \( c(s) \to 0 \) as \( s \to 0 \), from \autoref{eq:l04-slope-ratio}. Hence, the second direction \( (0, 1, c(s)) \) in \autoref{eq:l04-secant-plane-span} tends to \( e_2 \), while the first direction is always \( e_1 \). The limiting plane is therefore the \( XY \)-plane, \( z = 0 \), or the \emph{osculating plane}.
+\begin{remark}[Concrete geometric picture of the canonical form]
+	We found
+	\begin{equation}
+		\alpha(s) - p_0 = x(s)T_0 + y(s)N_0 + z(s)B_0.
+		\label{eq:alpha-frenet-coordinates}
+	\end{equation}
+	and
+	\begin{equation}
+		\beta(s) = x(s)e_1 + y(s)e_2 + z(s)e_3.
+		\label{eq:beta-standard-coordinates}
+	\end{equation}
+	\begin{center}
+		\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+
+		\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+			%uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+
+			%Straight Lines [id:da9419377614403217] 
+			\draw    (169.98,170.03) -- (317.98,170.03) ;
+			\draw [shift={(319.98,170.03)}, rotate = 180] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+			%Straight Lines [id:da8712985638632491] 
+			\draw    (244.31,250.25) -- (244.31,93.25) ;
+			\draw [shift={(244.31,91.25)}, rotate = 90] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+			%Straight Lines [id:da30485202459524663] 
+			\draw    (244.77,170.03) -- (444.4,93.52) ;
+			\draw [shift={(446.27,92.8)}, rotate = 159.03] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+			%Curve Lines [id:da6695601081543944] 
+			\draw    (346.17,107.76) .. controls (368.85,61.26) and (394.25,53.62) .. (433.03,80.15) .. controls (471.8,106.68) and (429.77,113.11) .. (426.97,103.51) ;
+			%Curve Lines [id:da40836959481374313] 
+			\draw    (273.85,214.27) .. controls (235.57,179.45) and (235.37,152.92) .. (271.71,123.15) .. controls (308.04,93.38) and (302.43,135.52) .. (292.43,135.52) ;
+			%Straight Lines [id:da12680030093067052] 
+			\draw    (244.77,170.03) -- (391.14,65.96) ;
+			\draw [shift={(392.77,64.8)}, rotate = 144.59] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+			%Straight Lines [id:da052210747978590044] 
+			\draw    (392.77,64.8) -- (444.49,91.87) ;
+			\draw [shift={(446.27,92.8)}, rotate = 207.63] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+			%Straight Lines [id:da07104376489971997] 
+			\draw    (392.77,64.8) -- (448.77,64.8) ;
+			\draw [shift={(450.77,64.8)}, rotate = 180] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+			%Straight Lines [id:da29644173861412326] 
+			\draw    (392.77,64.8) -- (392.77,118.8) ;
+			\draw [shift={(392.77,120.8)}, rotate = 270] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+			%Straight Lines [id:da9172321131694542] 
+			\draw    (392.77,64.8) -- (366.95,29.42) ;
+			\draw [shift={(365.77,27.8)}, rotate = 53.88] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+			%Straight Lines [id:da9246324404363222] 
+			\draw    (244.77,170.03) -- (272.75,212.59) ;
+			\draw [shift={(273.85,214.27)}, rotate = 236.68] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+			%Straight Lines [id:da151854290194414] 
+			\draw    (244.77,170.03) -- (202.05,221.26) ;
+			\draw [shift={(200.77,222.8)}, rotate = 309.82] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+
+			% Text Node
+			\draw (237.5,74.5) node [anchor=north west][inner sep=0.75pt]  [font=\tiny]  {\( e_{2} \)};
+			% Text Node
+			\draw (325,163.5) node [anchor=north west][inner sep=0.75pt]  [font=\tiny]  {\( e_{1} \)};
+			% Text Node
+			\draw (189,221) node [anchor=north west][inner sep=0.75pt]  [font=\tiny]  {\( e_{3} \)};
+			% Text Node
+			\draw (384.5,123.5) node [anchor=north west][inner sep=0.75pt]  [font=\tiny]  {\( N_{0} \)};
+			% Text Node
+			\draw (353.5,13) node [anchor=north west][inner sep=0.75pt]  [font=\tiny]  {\( B_{0} \)};
+			% Text Node
+			\draw (451,58.5) node [anchor=north west][inner sep=0.75pt]  [font=\tiny]  {\( T_{0} \)};
+			% Text Node
+			\draw (445.5,82.5) node [anchor=north west][inner sep=0.75pt]  [font=\tiny]  {\( X_{s} \)};
+			% Text Node
+			\draw (397.56,67.88) node [anchor=north west][inner sep=0.75pt]  [font=\tiny,rotate=-25.52]  {\( \alpha( s) - p_{0} \)};
+			% Text Node
+			\draw (305.11,126.87) node [anchor=north west][inner sep=0.75pt]  [font=\tiny,rotate=-325.37]  {\( p_{0} = \alpha( 0) \)};
+			% Text Node
+			\draw (244.55,197.35) node [anchor=north west][inner sep=0.75pt]  [font=\tiny,rotate=-1.21]  {\( \beta( s) \)};
+			% Text Node
+			\draw (270.55,214.85) node [anchor=north west][inner sep=0.75pt]  [font=\tiny,rotate=-1.21]  {\( Y_{s} \)};
+			% Text Node
+			\draw (389.98,49.56) node [anchor=north west][inner sep=0.75pt]  [font=\tiny,rotate=-0.83]  {\( P_{0} \)};
+			% Text Node
+			\draw (232.05,156.35) node [anchor=north west][inner sep=0.75pt]  [font=\tiny,rotate=-1.21]  {\( O \)};
+			% Text Node
+			\draw (331.4,132.77) node [anchor=north west][inner sep=0.75pt]  [font=\tiny,rotate=-337.88]  {\( \alpha( s) \)};
+			% Text Node
+			\draw (441.9,103.77) node [anchor=north west][inner sep=0.75pt]  [font=\tiny,rotate=-337.88]  {\( \alpha( s) \)};
+
+
+		\end{tikzpicture}
+	\end{center}
+	\( P_0 \) is the tip of the vector \( p_0 \) starting at \( O \), that is \( p_0 = \overrightarrow{OP_0} \). And \( \alpha(s) \) is a point on the curve \( \alpha \) for some parameter value \( s \). Let us denote the tip of the vector \( \alpha(s) \) starting at \( O \) by \( X_s \), so that \( \alpha(s) = \overrightarrow{OX_s} \). Then one reads off
+	\begin{equation}
+		\alpha(s) - p_0 = \overrightarrow{OX_s} - \overrightarrow{OP_0} = \overrightarrow{P_0X_s}.
+		\label{eq:alpha-position-vector}
+	\end{equation}
+
+	In \eqref{eq:alpha-frenet-coordinates}, we express this vector \( \overrightarrow{P_0X_s} \) in the Frenet basis \( \{T_0, N_0, B_0\} \) located at the point \( P_0 \). Now, for the same parameter value \( s \), \( \beta(s) \) is the position vector with its tail at the origin \( O \), i.e., \( \beta(s) = \overrightarrow{OY_s} \), if we denote the tip of the vector lying in \( \beta(s) \) by \( Y_s \). Therefore, \( \alpha(s) - p_0 \) is vector with its tail at \( P_0 \) while \( \beta(s) \) is a vector with its tail at \( O \).
+
+	The coordinates of \( \alpha(s) - p_0 \) with respect to the Frenet basis \( \{T_0, N_0, B_0\} \) at \( P_0 \) and those of \( \beta(s) \) with respect to the standard basis \( \{e_1, e_2, e_3\} \) at \( O \) exactly match given by \eqref{eq:alpha-frenet-coordinates} and \eqref{eq:beta-standard-coordinates}. These coordinates are called the \textit{Frenet-adapted coordinates} of \( \alpha(s) \). Their Taylor expansions through cubic order, with remainders, give the \textit{local canonical form}
+\end{remark}
+In the next lecture, we will study global properties of plane curves.
