@@ -1,2 +1,21 @@
 \lecture_date{02/12/2026}
 \chapter{Lecture 06}
+\section{Regular Surfaces in $\RR^3$}
+\begin{definition}[Regular Surface]
+	A subset $S \in \RR^3$ is a regular surface if for each $p \in \mathcal S$, there exists a neighborhood $\SV$ in $\RR^3$ and a map $\mathbf{\ray{\mathbf{x}}}: \SU \rightarrow \SV \cap \mathcal S$ of an open set $\SU \subset \RR^2$ onto $\SV \cap \mathcal S \subset \RR^3$ such that:
+	\[todo: image\]
+	\begin{enumerate}
+		\item $\ray{\mathbf{x}}$ is differentiable. This means that if we write
+		      \begin{equation}\ray{\mathbf{x}}(u, v) = (x(u, v), y(u,v), z(u,v)) , (u,v) \in \mathcal U\label{eq:1}\end{equation}
+		      the functions $x(u, v), y(u,v ), z(u,v)$ has continuous partial derivatives of all orders in $\mathcal U$.
+		\item $\ray{\mathbf{x}}$ is a homeomorphism. By \autoref{eq:1} $\ray{\mathbf x}$ is automatically continuous so that $\ray{\mathbf x} $ homeomorphism means that $\ray{\mathbf x}$ has an inverse $\ray{\mathbf x}^{-1}: \SV \cap \mathcal {S} \rightarrow \SU$ is continuous; that $\ray{\mathbf x}^{-1}$ is the \emph{restriction} of a continuous map $F: W\in \RR^3 \to \RR^2$ defined on an open set $W$ containing $\mathcal V \cap \mathcal S$.
+		\item (The regularity condition) For each $q \in \mathcal U$, the differential $d\matbf{x_q}:\RR^2\to \RR^3$ is one-to-one.
+	\end{enumerate}
+	\textbf{Guiding Question:} What does the differential $dx_q$ do?
+
+	Take the canonical basis $e_1 = (1,0)$, $e_2 = (0,1)$ of $\RR^2$.In $\RR^3 $ Do Carmo denotes the canonical basis by $f_1=(1, 0, 0)$, $f_2=(0,1,0)$, $f_3=(0, 0,1)$. Fix $q = (u_0, v_0)$ and put $p = x(q)$.
+	\[todo: image\]
+
+\end{definition}
+
+
