@@ -1,21 +1,191 @@
 \lecture_date{02/12/2026}
 \chapter{Lecture 06}
-\section{Regular Surfaces in $\RR^3$}
-\begin{definition}[Regular Surface]
-	A subset $S \in \RR^3$ is a regular surface if for each $p \in \mathcal S$, there exists a neighborhood $\SV$ in $\RR^3$ and a map $\mathbf{\ray{\mathbf{x}}}: \SU \rightarrow \SV \cap \mathcal S$ of an open set $\SU \subset \RR^2$ onto $\SV \cap \mathcal S \subset \RR^3$ such that:
-	\[todo: image\]
-	\begin{enumerate}
-		\item $\ray{\mathbf{x}}$ is differentiable. This means that if we write
-		      \begin{equation}\ray{\mathbf{x}}(u, v) = (x(u, v), y(u,v), z(u,v)) , (u,v) \in \mathcal U\label{eq:1}\end{equation}
-		      the functions $x(u, v), y(u,v ), z(u,v)$ has continuous partial derivatives of all orders in $\mathcal U$.
-		\item $\ray{\mathbf{x}}$ is a homeomorphism. By \autoref{eq:1} $\ray{\mathbf x}$ is automatically continuous so that $\ray{\mathbf x} $ homeomorphism means that $\ray{\mathbf x}$ has an inverse $\ray{\mathbf x}^{-1}: \SV \cap \mathcal {S} \rightarrow \SU$ is continuous; that $\ray{\mathbf x}^{-1}$ is the \emph{restriction} of a continuous map $F: W\in \RR^3 \to \RR^2$ defined on an open set $W$ containing $\mathcal V \cap \mathcal S$.
-		\item (The regularity condition) For each $q \in \mathcal U$, the differential $d\matbf{x_q}:\RR^2\to \RR^3$ is one-to-one.
-	\end{enumerate}
-	\textbf{Guiding Question:} What does the differential $dx_q$ do?
+\section{Regular Surfaces in \texorpdfstring{$\RR^3$}{R3}}
 
-	Take the canonical basis $e_1 = (1,0)$, $e_2 = (0,1)$ of $\RR^2$.In $\RR^3 $ Do Carmo denotes the canonical basis by $f_1=(1, 0, 0)$, $f_2=(0,1,0)$, $f_3=(0, 0,1)$. Fix $q = (u_0, v_0)$ and put $p = x(q)$.
-	\[todo: image\]
-
+\begin{definition}[Regular surface]
+\label{def:l06-regular-surface}
+A subset $S\subset\RR^3$ is a \emph{regular surface} if, for each $p\in S$, there exist an open neighbourhood $V$ of $p$ in $\RR^3$, an open set $U\subset\RR^2$, and a map
+\[
+    \vx:U\longrightarrow V\cap S
+\]
+onto $V\cap S$ such that:
+\begin{enumerate}
+    \item $\vx$ is differentiable. Writing
+    \begin{equation}
+        \vx(u,v)=\bigl(x(u,v),y(u,v),z(u,v)\bigr),\qquad (u,v)\in U,
+        \label{eq:l06-parametrisation}
+    \end{equation}
+    the functions $x(u,v)$, $y(u,v)$, and $z(u,v)$ have continuous partial derivatives of all orders in $U$.
+    \item $\vx$ is a homeomorphism. By \autoref{eq:l06-parametrisation}, $\vx$ is automatically continuous, so that saying $\vx$ is a homeomorphism means that it has a continuous inverse $\vx^{-1}:V\cap S\to U$. In the ambient-space formulation used in the notes, $\vx^{-1}$ is the restriction of a continuous map $F:W\subset\RR^3\to\RR^2$ defined on an open set $W$ containing $V\cap S$.
+    \item \emph{The regularity condition:} for each $q\in U$, the differential $d\vx_q:\RR^2\to\RR^3$ is one-to-one.
+\end{enumerate}
 \end{definition}
 
+\begin{figure}[htbp]
+\centering
+\input{figures/lec06-surface-chart}
+\caption{A parametrisation maps an open region of the parameter plane onto a neighbourhood in the surface.}
+\label{fig:l06-surface-chart}
+\end{figure}
 
+\subsection{What Does the Differential Do?}
+Take the canonical basis $e_1=(1,0)$, $e_2=(0,1)$ of $\RR^2$. In $\RR^3$, do Carmo denotes the canonical basis by $f_1=(1,0,0)$, $f_2=(0,1,0)$, $f_3=(0,0,1)$. Fix $q=(u_0,v_0)\in U$ and put $p=\vx(q)$.
+
+First hold $v=v_0$ fixed and vary $u$. The straight line $u\mapsto(u,v_0)$ in the parameter plane (the $uv$-plane) becomes the curve
+\[
+    u\longmapsto\vx(u,v_0)=\bigl(x(u,v_0),y(u,v_0),z(u,v_0)\bigr)
+\]
+on the surface. Its velocity at $u=u_0$ is
+\begin{equation}
+    d\vx_q(e_1)=\frac{\partial\vx}{\partial u}(q)
+    =\left.\left(\frac{\partial x}{\partial u},\frac{\partial y}{\partial u},\frac{\partial z}{\partial u}\right)\right|_q.
+    \label{eq:l06-differential-e1}
+\end{equation}
+This is the tangent vector at $p=\vx(q)$ to the coordinate curve $u\mapsto\vx(u,v_0)$ on the surface. Notice that for this curve $v$ is held fixed at $v_0$ while $u$ varies.
+
+Now hold $u=u_0$ fixed and vary $v$ to obtain the curve
+\[
+    v\longmapsto\vx(u_0,v)=\bigl(x(u_0,v),y(u_0,v),z(u_0,v)\bigr),
+\]
+whose velocity at $v=v_0$ is
+\begin{equation}
+    d\vx_q(e_2)=\frac{\partial\vx}{\partial v}(q)
+    =\left.\left(\frac{\partial x}{\partial v},\frac{\partial y}{\partial v},\frac{\partial z}{\partial v}\right)\right|_q.
+    \label{eq:l06-differential-e2}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\input{figures/lec06-coordinate-curves}
+\caption{The differential sends $e_1,e_2$ to $\vx_u(q),\vx_v(q)$ at $p=\vx(q)$. The inset enlarges the coordinate curves; the tripod shows the ambient basis.}
+\label{fig:l06-coordinate-curves}
+\end{figure}
+
+By linearity, for any $(a,b)=ae_1+be_2$,
+\begin{equation}
+    d\vx_q(a,b)=a\frac{\partial\vx}{\partial u}(q)+b\frac{\partial\vx}{\partial v}(q).
+    \label{eq:l06-differential-linear}
+\end{equation}
+Thus $d\vx_q$ is one-to-one precisely when its kernel is trivial:
+\[
+    d\vx_q(a,b)=(0,0,0)\quad\Longrightarrow\quad(a,b)=(0,0).
+\]
+Equivalently,
+\[
+    a\vx_u(q)+b\vx_v(q)=0\quad\Longrightarrow\quad a=b=0.
+\]
+That is, the tangent vectors
+\[
+    \frac{\partial\vx}{\partial u}(q)
+    =\left.\left(\frac{\partial x}{\partial u},\frac{\partial y}{\partial u},\frac{\partial z}{\partial u}\right)\right|_q,
+    \qquad
+    \frac{\partial\vx}{\partial v}(q)
+    =\left.\left(\frac{\partial x}{\partial v},\frac{\partial y}{\partial v},\frac{\partial z}{\partial v}\right)\right|_q
+\]
+are linearly independent.
+
+\subsection{Matrix Representation of the Differential}
+One can write \autoref{eq:l06-differential-linear} in matrix form. What is the matrix representation of $d\vx_q$, denoted by $[d\vx_q]$?
+
+In do Carmo's convention, $[d\vx_q]$ is the matrix that should act on the column vector $\begin{bmatrix}a&b\end{bmatrix}^{\mathsf T}$, and $[d\vx_q]\begin{bmatrix}a&b\end{bmatrix}^{\mathsf T}$ is supposed to be a three-component column vector. But \autoref{eq:l06-differential-e1}, \autoref{eq:l06-differential-e2}, and \autoref{eq:l06-differential-linear} are all written in row form. In particular,
+\[
+\begin{aligned}
+    [d\vx_q(a,b)]_{\mathrm{row}}
+    &=\underbrace{\begin{bmatrix}a&b\end{bmatrix}}_{1\times2}
+      \underbrace{\begin{bmatrix}
+        \dfrac{\partial\vx}{\partial u}(q)\\[3pt]
+        \dfrac{\partial\vx}{\partial v}(q)
+      \end{bmatrix}}_{2\times3}\\[5pt]
+    &=\begin{bmatrix}a&b\end{bmatrix}
+      \begin{bmatrix}x_u(q)&y_u(q)&z_u(q)\\x_v(q)&y_v(q)&z_v(q)\end{bmatrix}.
+\end{aligned}
+\]
+Now transpose the row expression:
+\[
+\begin{aligned}
+    [d\vx_q(a,b)]_{\mathrm{row}}^{\mathsf T}
+    &=[d\vx_q]\begin{bmatrix}a\\b\end{bmatrix}\\
+    &=\begin{bmatrix}
+        x_u(q)&x_v(q)\\y_u(q)&y_v(q)\\z_u(q)&z_v(q)
+      \end{bmatrix}\begin{bmatrix}a\\b\end{bmatrix}.
+\end{aligned}
+\]
+Consequently,
+\begin{equation}
+    [d\vx_q]=\begin{bmatrix}
+        \dfrac{\partial x}{\partial u}(q)&\dfrac{\partial x}{\partial v}(q)\\[4pt]
+        \dfrac{\partial y}{\partial u}(q)&\dfrac{\partial y}{\partial v}(q)\\[4pt]
+        \dfrac{\partial z}{\partial u}(q)&\dfrac{\partial z}{\partial v}(q)
+    \end{bmatrix}.
+    \label{eq:l06-jacobian}
+\end{equation}
+The regularity condition, condition 3, requires us to check that $[d\vx_q]$ has maximal rank, which is $2$.
+
+\subsection{Example: The Unit Sphere}
+Consider
+\[
+    S^2=\{(x,y,z)\in\RR^3:x^2+y^2+z^2=1\}.
+\]
+We first check from the definition that $S^2$ is a regular surface in $\RR^3$, beginning with the upper hemisphere.
+
+\textbf{The upper hemisphere: verification of all three conditions.}
+Take
+\[
+    U=\{(x,y)\in\RR^2:x^2+y^2<1\},\qquad
+    V=\{(x,y,z)\in\RR^3:z>0\},
+\]
+and define
+\begin{equation}
+    \vx_1(x,y)=\bigl(x,y,+\sqrt{1-x^2-y^2}\bigr).
+    \label{eq:l06-upper-hemisphere}
+\end{equation}
+Check that
+\[
+    \vx_1(U)=V\cap S^2=\{(x,y,z)\in S^2:z>0\},
+\]
+the upper hemisphere.
+
+\clearpage
+\begin{figure}[htbp]
+\centering
+\input{figures/lec06-hemisphere}
+\caption{The open unit disk $U$ parametrises the upper hemisphere $V\cap S^2$. The dashed boundary circles are excluded.}
+\label{fig:l06-hemisphere}
+\end{figure}
+
+\textbf{Condition 1: Differentiability.}
+The first two components of $\vx_1$ are coordinate functions; the third is the composition of $(x,y)\mapsto1-x^2-y^2$ with the square-root function on $(0,\infty)$. Both are differentiable of every order in the indicated domains, and hence the composite function is also differentiable in the indicated domain. Here the strict inequality $x^2+y^2<1$ plays its role.
+
+\textbf{Condition 2: The continuous inverse.}
+Consider the projection
+\[
+    \pi:\RR^3\to\RR^2,\qquad \pi(x,y,z)=(x,y).
+\]
+For $(x,y)\in U$, it is immediate that $\pi(\vx_1(x,y))=(x,y)$. In the other direction, for $(x,y,z)\in V\cap S^2$,
+\[
+    \vx_1(\pi(x,y,z))=\vx_1(x,y)
+    =\bigl(x,y,+\sqrt{1-x^2-y^2}\bigr)=(x,y,z),
+\]
+since membership in $V\cap S^2$ forces $z=\sqrt{1-x^2-y^2}$.
+
+Thus $\vx_1^{-1}$ is precisely the restriction of $\pi$ to the upper hemisphere:
+\[
+    \vx_1^{-1}=\left.\pi\right|_{V\cap S^2}.
+\]
+Since $\pi$ is continuous on all of $\RR^3$, its restriction is also continuous.
+
+\textbf{Condition 3: The differential is one-to-one.}
+Write $z=\sqrt{1-x^2-y^2}$. Then
+\[
+    \frac{\partial z}{\partial x}
+    =\frac{-2x}{2\sqrt{1-x^2-y^2}}=-\frac{x}{z},\qquad
+    \frac{\partial z}{\partial y}=-\frac{y}{z}.
+\]
+Therefore,
+\begin{equation}
+    [d(\vx_1)_{(x,y)}]=\begin{bmatrix}
+        1&0\\0&1\\-x/z&-y/z
+    \end{bmatrix}.
+    \label{eq:l06-hemisphere-rank}
+\end{equation}
+The matrix above has rank $2$, that is, it has maximal rank. Hence we have regularity everywhere on the upper hemisphere.

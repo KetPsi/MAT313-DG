@@ -1,0 +1,170 @@
+\chapter{Lecture 08}
+\section{Examples of Regular Level Surfaces}
+
+\subsection{The Ellipsoid}
+\begin{example}[Ellipsoid]
+Let $a,b,c>0$. The ellipsoid
+\[
+    \frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1
+\]
+is a regular surface. Indeed, it is the level set $f^{-1}(0)$ of the differentiable function
+\begin{equation}
+    f(x,y,z)=\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}-1.
+    \label{eq:l08-ellipsoid-function}
+\end{equation}
+All partial derivatives of every order exist and are continuous. In particular,
+\[
+    f_x=\frac{2x}{a^2},\qquad f_y=\frac{2y}{b^2},\qquad f_z=\frac{2z}{c^2}.
+\]
+These three derivatives vanish simultaneously only at the origin, which does not belong to $f^{-1}(0)$. In particular, at every point of $f^{-1}(0)$, not all three partial derivatives vanish simultaneously. By \autoref{eq:l07-gradient-criterion}, $0$ is a regular value, so \autoref{prop:l07-level-set} shows that the ellipsoid is a regular surface.
+
+The unit sphere $S^2$ is the special case $a=b=c=1$.
+\end{example}
+
+\subsection{A Disconnected Regular Surface}
+\begin{example}[Hyperboloid of two sheets]
+The hyperboloid
+\[
+    -x^2-y^2+z^2=1
+\]
+is also a regular surface. Define
+\[
+    f(x,y,z)=-x^2-y^2+z^2-1.
+\]
+Thus the surface can be written as $S=f^{-1}(0)$. Again, by an argument similar to the ellipsoid example, one finds that $f^{-1}(0)$ is a regular surface. This is an example of a disconnected regular surface.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth,scale=0.9]
+    \draw[->] (0,-3)--(0,3.2) node[above] {$z$};
+    \draw[->] (-1.9,0)--(2.4,0) node[right] {$y$};
+    \draw[->] (0,0)--(-1.6,-0.9) node[below] {$x$};
+    \fill[blue!8] (-1.45,2.6) .. controls (-0.8,0.47) and (0.8,0.47) .. (1.45,2.6)
+        arc (0:180:1.45 and 0.35);
+    \draw[thick] (-1.45,2.6) .. controls (-0.8,0.47) and (0.8,0.47) .. (1.45,2.6);
+    \draw[thick] (0,2.6) ellipse (1.45 and 0.35);
+    \draw[blue!60!black] (0,1) .. controls (-0.5,1.2) and (-0.55,2.1) .. (-0.55,2.9);
+    \draw[blue!60!black] (0,1) .. controls (0.5,1.2) and (0.55,2.1) .. (0.55,2.9);
+    \fill[blue!8] (-1.45,-2.6) .. controls (-0.8,-0.47) and (0.8,-0.47) .. (1.45,-2.6)
+        arc (0:-180:1.45 and 0.35);
+    \draw[thick] (-1.45,-2.6) .. controls (-0.8,-0.47) and (0.8,-0.47) .. (1.45,-2.6);
+    \draw[dashed] (1.45,-2.6) arc (0:180:1.45 and 0.35);
+    \draw[thick] (-1.45,-2.6) arc (180:360:1.45 and 0.35);
+    \draw[blue!60!black] (0,-1) .. controls (-0.5,-1.2) and (-0.55,-2.1) .. (-0.55,-2.9);
+    \draw[blue!60!black] (0,-1) .. controls (0.5,-1.2) and (0.55,-2.1) .. (0.55,-2.9);
+    \fill (0,1) circle (1.5pt) node[right] {$z=1$};
+    \fill (0,-1) circle (1.5pt) node[right] {$z=-1$};
+\end{tikzpicture}
+\caption{A disconnected surface: $-x^2-y^2+z^2=1$.}
+\label{fig:l08-hyperboloid}
+\end{figure}
+
+\newpage
+\section{A Nonvanishing Function on a Connected Surface}
+\begin{proposition}
+\label{prop:l08-constant-sign}
+If $f:S\subset\RR^3\to\RR$ is a non-zero continuous function, meaning that it is nowhere zero, defined on a connected surface $S$, then $f$ does not change sign on $S$.
+\end{proposition}
+Recall the following form of the intermediate value theorem.
+\begin{theorem}[Intermediate value theorem]
+Let $f:[a,b]\to\RR$ be a continuous function defined on the closed interval $[a,b]$. Assume that $f(a)$ and $f(b)$ have opposite signs, that is, $f(a)f(b)<0$. Then there exists a point $c\in(a,b)$ such that $f(c)=0$.
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth,x=1.1cm,y=0.8cm]
+    \draw[->] (-0.5,0)--(4.7,0) node[right] {$x$};
+    \draw[->] (0,-1.2)--(0,1.7) node[above] {$f(x)$};
+    \draw[thick,blue!65!black] (0.5,-0.9) .. controls (0.9,-0.8) and (1.1,-0.25) .. (1.6,0)
+        .. controls (2,0.2) and (2.4,1.4) .. (2.9,1.1)
+        .. controls (3.4,0.8) and (3.7,0.9) .. (4,1.4);
+    \draw[dashed] (0.5,0) node[above] {$a$}--(0.5,-0.9);
+    \draw[dashed] (4,0) node[below] {$b$}--(4,1.4);
+    \fill (1.6,0) circle (1.5pt) node[below] {$c$};
+\end{tikzpicture}
+\caption{A continuous function with opposite signs at the endpoints must vanish between them.}
+\label{fig:l08-ivt}
+\end{figure}
+
+\begin{proof}[Proof of \autoref{prop:l08-constant-sign}]
+Suppose, for a contradiction, that $f(p)>0$ and $f(q)<0$ for some $p,q\in S$. Since $S$ is connected, there exists a continuous curve
+\[
+    \alpha:[a,b]\to S,\qquad \alpha(a)=p,\quad\alpha(b)=q.
+\]
+Now form the composite continuous function $f\circ\alpha:[a,b]\to\RR$, so that
+\[
+    (f\circ\alpha)(a)=f(p)>0,\qquad (f\circ\alpha)(b)=f(q)<0.
+\]
+By the intermediate value theorem, there exists $c\in(a,b)$ with $(f\circ\alpha)(c)=0$. That is, $f$ is zero at $\alpha(c)$, which contradicts the fact that $f$ is nowhere zero.
+\end{proof}
+
+\section{The Torus}
+\begin{example}[Torus]
+Let $a>r>0$. The torus $T$ is formed by rotating a circle of radius $r$ about the $z$-axis, keeping its centre at a fixed distance $a$ from the origin $O$. Every point on the torus $T$ lies on such a circular section of radius $r$. The generating circle shown in \autoref{fig:l08-torus} has centre $(0,a,0)$.
+
+Any point on the circular section with coordinates $(x,y,z)$ satisfies
+\[
+    a\pm\sqrt{r^2-z^2}=\sqrt{x^2+y^2},
+\]
+depending on the position of the point on the circle of radius $r$. From this equation, one obtains
+\[
+    \bigl(a-\sqrt{x^2+y^2}\bigr)^2=r^2-z^2,
+\]
+and therefore
+\begin{equation}
+    z^2=r^2-\bigl(a-\sqrt{x^2+y^2}\bigr)^2.
+    \label{eq:l08-torus-equation}
+\end{equation}
+Now, if we choose
+\begin{equation}
+    f(x,y,z)=z^2+\bigl(a-\sqrt{x^2+y^2}\bigr)^2,
+    \label{eq:l08-torus-function}
+\end{equation}
+then
+\begin{equation}
+    T=f^{-1}(r^2).
+    \label{eq:l08-torus-level}
+\end{equation}
+Here $f$ is defined on the open set
+\[
+    U=\{(x,y,z)\in\RR^3:(x,y)\ne(0,0)\}.
+\]
+This makes explicit the domain condition used below in the handwritten argument.
+
+Now use \autoref{eq:l08-torus-function} to find $f_x$, $f_y$, and $f_z$:
+\begin{align}
+    f_x
+    &=2\bigl(a-\sqrt{x^2+y^2}\bigr)
+      \left[-\frac12\frac{1}{\sqrt{x^2+y^2}}\,2x\right]\notag\\
+    &=-\frac{2x\bigl(a-\sqrt{x^2+y^2}\bigr)}{\sqrt{x^2+y^2}},
+      \label{eq:l08-torus-fx}\\
+    f_y&=-\frac{2y\bigl(a-\sqrt{x^2+y^2}\bigr)}{\sqrt{x^2+y^2}},
+    \qquad f_z=2z.
+    \label{eq:l08-torus-fyz}
+\end{align}
+All the expressions above are continuous as long as $(x,y)\ne(0,0)$. On $T$, the $x$ and $y$ coordinates never vanish simultaneously: by \autoref{eq:l08-torus-equation},
+\[
+    \sqrt{x^2+y^2}\ge a-r>0.
+\]
+
+To complete the regular-value argument, we check when all three partial derivatives vanish simultaneously. The final critical-point claim in the handwritten calculation needs a correction. If $f_x=f_y=f_z=0$ on $U$, then $z=0$ and
+\[
+    x\bigl(a-\sqrt{x^2+y^2}\bigr)
+    =y\bigl(a-\sqrt{x^2+y^2}\bigr)=0.
+\]
+Since $x$ and $y$ cannot both be zero on $U$, this forces $\sqrt{x^2+y^2}=a$. At all these points $f=0$, so none belongs to $T=f^{-1}(r^2)$, because $r^2>0$.
+
+Hence, by \autoref{eq:l07-gradient-criterion} from the previous lecture, $r^2$ is a regular value of $f$. Now \autoref{prop:l07-level-set} from the previous lecture shows that $f^{-1}(r^2)=T$ is a regular surface.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\input{figures/lec08-torus}
+\caption{A torus with major radius $a$ and minor radius $r$, where $a>r>0$.}
+\label{fig:l08-torus}
+\end{figure}
+
+\begin{remark}[Correction to the handwritten calculation]
+The handwritten simplification drops the minus signs in the $x$- and $y$-derivatives. The corrected derivatives in \autoref{eq:l08-torus-fx}--\autoref{eq:l08-torus-fyz} retain the minus sign from differentiating $a-\sqrt{x^2+y^2}$. The handwritten claim that all three partial derivatives vanish only at the origin is also replaced above: the origin is outside $U$, and the critical points of $f$ on $U$ form the circle $x^2+y^2=a^2$, $z=0$, where $f=0$. They are disjoint from the torus level $f=r^2$; this is the reason the regular-value argument works.
+\end{remark}

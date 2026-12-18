@@ -1,0 +1,51 @@
+% Open unit disk and upper hemisphere, following the handwritten sketch.
+\begin{tikzpicture}[>=Stealth,line width=0.7pt,font=\small,
+    hemisphereaxis/.style={->,draw=black,line width=0.95pt,
+        preaction={draw=white,line width=2.2pt}}]
+    % A lightly hatched open disk; the dashed circle is not included.
+    \fill[blue!6] (1.10,0.25) circle (1.05);
+    \begin{scope}
+        \clip (1.10,0.25) circle (1.05);
+        \foreach \a in {-2,-1.8,...,3.4} {
+            \draw[draw=blue!28,line width=0.45pt] (\a,-1.1)--++(2.6,2.6);
+        }
+    \end{scope}
+    \draw[draw=blue!55!black,dashed,dash pattern=on 3pt off 2pt]
+        (1.10,0.25) circle (1.05);
+    \node[text=blue!60!black] at (2.57,0.80) {$U$};
+    \draw[draw=blue!55!black] (2.38,0.78)
+        .. controls (2.07,0.77) and (1.89,0.62) .. (1.65,0.45);
+
+    % Parametrisation between the two views.
+    \draw[->,draw=blue!60!black,line width=0.95pt]
+        (3.05,0.27) to[bend left=12] (4.65,0.42);
+    \node[above,text=blue!60!black] at (3.83,0.61) {$\vx_1$};
+
+    \begin{scope}[shift={(7.40,0)}]
+        % Dome and its base disk. Keep all ambient axes on top of fills.
+        \fill[teal!10] (-1.50,0) arc (180:0:1.50)
+            arc (0:-180:1.50 and 0.36);
+        \fill[blue!7] (0,0) ellipse (1.50 and 0.36);
+        \draw[draw=teal!50!black,line width=0.95pt]
+            (-1.50,0) arc (180:0:1.50);
+        \draw[draw=black!45,dashed,dash pattern=on 3pt off 2pt]
+            (-1.50,0) arc (180:0:1.50 and 0.36);
+        \draw[draw=black!65,dashed,dash pattern=on 3pt off 2pt]
+            (-1.50,0) arc (180:360:1.50 and 0.36);
+
+        % Labels identify the cap and the parameter disk in the xy-plane.
+        \node[align=center,text=teal!50!black] at (-2.25,1.35)
+            {Upper\\hemisphere};
+        \draw[draw=teal!50!black] (-1.23,1.14)--(-1.10,0.96);
+        \node[right,text=teal!50!black] at (2.00,1.08) {$V\cap S^2$};
+        \draw[draw=teal!50!black] (1.96,1.08)
+            .. controls (1.68,1.08) and (1.45,0.96) .. (1.22,0.83);
+        \node[text=blue!60!black] at (0.85,-0.83) {$U$};
+        \draw[draw=blue!55!black] (0.83,-0.63)
+            .. controls (0.66,-0.48) and (0.54,-0.23) .. (0.44,-0.11);
+
+        \draw[hemisphereaxis] (0,0)--(-1.78,-0.98) node[below left] {$x$};
+        \draw[hemisphereaxis] (0,0)--(2.15,0) node[right] {$y$};
+        \draw[hemisphereaxis] (0,0)--(0,2.02) node[above] {$z$};
+    \end{scope}
+\end{tikzpicture}

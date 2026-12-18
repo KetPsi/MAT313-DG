@@ -1,0 +1,61 @@
+% Preserve the wording and annotations of the handwritten graph diagram.
+\begin{tikzpicture}[x=0.98cm,y=0.95cm,>=Stealth,line width=0.65pt,font=\small]
+    % Axes and projection lines.
+    \draw[->,line width=0.8pt] (1.30,0.60)--(7.85,0.60) node[right] {$x$};
+    \draw[->,line width=0.8pt] (1.70,0.40)--(1.70,4.88) node[above] {$y$};
+    \draw[draw=black!40,line width=0.5pt]
+        (1.70,4.25)--(2.80,4.25)--(2.80,0.60)
+        (1.70,2.00)--(6.10,2.00)--(6.10,0.60)
+        (1.70,3.05)--(7.15,3.05)--(7.15,0.60);
+    \node[left=4pt] at (1.70,4.25) {$f(x_1)$};
+    \node[left=4pt] at (1.70,2.00) {$f(x_0)$};
+    \node[below=5pt] at (2.80,0.60) {$x_1$};
+    \node[below=5pt] at (6.10,0.60) {$x_0$};
+
+    % Horizontal, collinear handles at the trough remove the former kink.
+    % Their lengths also match the graph curvature on the two sides.
+    \draw[line width=0.95pt,line cap=round,line join=round] (2.05,2.95)
+        .. controls (2.32,3.85) and (2.58,4.25) .. (2.80,4.25)
+        .. controls (3.90,4.25) and (4.30,1.23) .. (5.05,1.23)
+        .. controls (5.361214,1.23) and (5.85,1.75) .. (6.10,2.00)
+        .. controls (6.50,2.40) and (7.00,3.10) .. (7.10,3.50);
+    \fill (2.80,4.25) circle (1.6pt);
+    \fill (6.10,2.00) circle (1.6pt);
+    \fill (6.10,0.60) circle (1.5pt);
+
+    % Inputs omega and v, and the corresponding graph tangent vectors.
+    \draw[->,draw=blue!65!black,line width=1pt]
+        (2.80,0.68)--(3.90,0.68) node[midway,below=6pt] {$\omega$};
+    \draw[->,draw=blue!65!black,line width=1pt] (2.80,4.25)--(3.90,4.25);
+    \draw[->,draw=blue!65!black,line width=1pt]
+        (6.10,0.68)--(7.15,0.68) node[midway,below=6pt] {$v$};
+    \draw[->,draw=blue!65!black,line width=1.2pt] (6.10,2.00)--(7.15,3.05);
+
+    % Scalar differential at the regular point, with its curved leader.
+    \draw[->,draw=red!70!black,line width=1.05pt] (1.70,2.00)--(1.70,3.05);
+    \node[anchor=east,text=red!70!black] at (1.02,2.57) {$df_{x_0}(v)$};
+    \draw[->,draw=red!70!black,line width=0.6pt] (1.05,2.49)
+        .. controls (1.20,2.23) and (1.48,2.31) .. (1.68,2.55);
+
+    % The original zero-vector wording, with a leader to f(x_1).
+    \draw[draw=red!70!black,line width=1pt]
+        (1.63,4.18)--(1.77,4.32) (1.63,4.32)--(1.77,4.18);
+    \node[anchor=west,align=left] at (2.30,5.30)
+        {zero vector (of length $0$) at $f(x_1)$\\[2pt]
+         $df_{x_1}(\omega)=0$};
+    \draw[->,draw=black!65,line width=0.6pt] (2.35,4.98)
+        .. controls (2.08,4.82) and (1.91,4.55) .. (1.77,4.33);
+
+    % Preserve the tangent-vector description and the full equation.
+    \node[anchor=west,align=left] at (8.23,3.92)
+        {tangent vector to the\\graph $\Gamma(t)=(t,f(t))$};
+    \node[anchor=west,align=left] at (8.06,2.65)
+        {$\begin{aligned}
+            d\Gamma_{x_0}(v)&=(v,f'(x_0)v)\\[3pt]
+                           &=(v,df_{x_0}(v))
+          \end{aligned}$};
+    \draw[->,draw=black!65,line width=0.6pt] (8.26,3.49)
+        .. controls (8.04,3.39) and (8.08,3.17) .. (8.10,3.08);
+    \draw[->,draw=black!65,line width=0.6pt] (8.00,2.43)
+        .. controls (7.50,2.17) and (7.02,2.22) .. (6.64,2.54);
+\end{tikzpicture}
