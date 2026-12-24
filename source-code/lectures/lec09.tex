@@ -1,0 +1,208 @@
+\lecture_date{21/12/2026}
+\chapter{Lecture 09}
+\section{Local Graphs of Regular Surfaces}
+
+\autoref{prop:l07-graph} from Lecture 7 says that the graph of a differentiable function is a regular surface. The following proposition provides a local converse of this.
+
+\begin{proposition}[A regular surface is locally a graph]
+	\label{prop:l09-local-graph}
+	Let $S\subset\RR^3$ be a regular surface and let $p\in S$. Then there exists a neighbourhood $V$ of $p$ in $S$ (or a neighbourhood $W$ of $p$ in $\RR^3$ such that $V=W\cap S$) for which $V$ is the graph of a differentiable function having one of the following three forms:
+	\[
+		z=f(x,y),\qquad y=g(x,z),\qquad x=h(y,z).
+	\]
+\end{proposition}
+
+\begin{proof}
+	Let $\vx:U\subset\RR^2\to S$ be a parametrisation of $S$ around $p$, and write
+	\begin{equation}
+		\vx(u,v)=\bigl(x(u,v),y(u,v),z(u,v)\bigr),\qquad (u,v)\in U.
+		\label{eq:l09-parametrisation}
+	\end{equation}
+	By the third condition in the definition of regularity of $S$, one of the Jacobian determinants
+	\begin{equation}
+		\frac{\partial(x,y)}{\partial(u,v)},\qquad
+		\frac{\partial(y,z)}{\partial(u,v)},\qquad
+		\frac{\partial(z,x)}{\partial(u,v)}
+		\label{eq:l09-jacobian-minors}
+	\end{equation}
+	is nonzero at $q=\vx^{-1}(p)$. Here $\vx$ is a homeomorphism of $U$ onto its image and hence is bijective.
+
+	Suppose first that
+	\[
+		\frac{\partial(x,y)}{\partial(u,v)}(q)\ne0,
+	\]
+	and consider the map
+	\begin{equation}
+		\pi\circ\vx:U\to\RR^2,
+		\qquad \pi(x,y,z)=(x,y),
+		\label{eq:l09-projection}
+	\end{equation}
+	where $\pi$ is projection onto the $xy$-plane. Then
+	\begin{equation}
+		(\pi\circ\vx)(u,v)=\bigl(x(u,v),y(u,v)\bigr).
+		\label{eq:l09-projected-parametrisation}
+	\end{equation}
+	Since its Jacobian determinant is nonzero at $q$, we can apply the inverse function theorem to the differentiable map $\pi\circ\vx:U\subset\RR^2\to\RR^2$. It guarantees neighbourhoods $V_1$ of $q$ and $V_2$ of $(\pi\circ\vx)(q)$ in the $xy$-plane such that $\pi\circ\vx$ maps $V_1$ diffeomorphically onto $V_2$. Hence we have the differentiable map
+	\begin{equation}
+		\begin{aligned}
+			(\pi\circ\vx)^{-1}      & :V_2\to V_1,                \\
+			(\pi\circ\vx)^{-1}(x,y) & =\bigl(u(x,y),v(x,y)\bigr).
+		\end{aligned}
+		\label{eq:l09-inverse-coordinates}
+	\end{equation}
+
+	\begin{figure}[htbp]
+		\centering
+		\input{figures/lec09-local-graph}
+		\caption{The patch $N=\vx(V_1)$ projects onto $V_2$. The map $(\pi\circ\vx)^{-1}$ returns to $V_1$. Here $N$ is the neighbourhood $V$ in the proposition.}
+		\label{fig:l09-local-graph}
+	\end{figure}
+
+	Now consider the $z$-coordinate function obtained from \autoref{eq:l09-parametrisation}:
+	\begin{equation}
+		Z:U\subset\RR^2\to\RR,\qquad Z(u,v)=z(u,v).
+		\label{eq:l09-height-coordinate}
+	\end{equation}
+	This is a differentiable function. Compose $Z$ with $(\pi\circ\vx)^{-1}$ to obtain the differentiable function
+	\begin{equation}
+		\begin{aligned}
+			Z\circ(\pi\circ\vx)^{-1} & :V_2\to\RR,                          \\
+			\bigl(Z\circ(\pi\circ\vx)^{-1}\bigr)(x,y)
+			                         & =z\bigl(u(x,y),v(x,y)\bigr)=:f(x,y).
+		\end{aligned}
+		\label{eq:l09-graph-function}
+	\end{equation}
+	Thus $f=Z\circ(\pi\circ\vx)^{-1}$ is differentiable.
+
+	Since $\pi\circ\vx$ is bijective on $V_1$, and $\vx$ itself is bijective onto its image, the restriction
+	\[
+		\left.\pi\right|_{\vx(V_1)}:\vx(V_1)\to V_2
+	\]
+	is bijective. Given $(x,y)\in V_2$, its inverse is
+	\begin{equation}
+		\left(\left.\pi\right|_{\vx(V_1)}\right)^{-1}(x,y)
+		=\bigl(x,y,f(x,y)\bigr).
+		\label{eq:l09-inverse-restricted-projection}
+	\end{equation}
+	Taking $V=\vx(V_1)$, we therefore have
+	\begin{equation}
+		V=\{(x,y,f(x,y)):(x,y)\in V_2\},
+		\label{eq:l09-local-graph}
+	\end{equation}
+	so $V$ is indeed the graph of the differentiable function $f:V_2\to\RR$. Since $V_1$ is open in $U$ and $\vx$ is a homeomorphism, $V$ is a neighbourhood of $p$ in $S$, as required.
+
+	If a different determinant in \autoref{eq:l09-jacobian-minors} is nonzero, the same argument with projection onto the corresponding coordinate plane gives one of the other two graph forms.
+\end{proof}
+
+\section{Continuity of the Inverse Parametrisation}
+
+\begin{proposition}
+	\label{prop:l09-continuous-inverse}
+	Let $p\in S$ be a point of a regular surface, and let $U\subset\RR^2$ be open. Let $\vx:U\to\RR^3$ be a map with $\vx(U)\subset S$ and $p\in\vx(U)$ satisfying conditions 1 and 3 in the definition of a regular surface. Assume that $\vx$ is one-to-one onto its image. Then
+	\[
+		\vx^{-1}:\vx(U)\to U
+	\]
+	is continuous.
+\end{proposition}
+
+\noindent\textbf{Important distinction.}
+The map $\vx$ here is not the parametrisation whose existence is supplied by regularity of $S$. It is any map satisfying conditions 1 and 3, together with the stated one-to-one assumption.
+
+\begin{proof}
+	Write
+	\[
+		\vx(u,v)=\bigl(x(u,v),y(u,v),z(u,v)\bigr),\qquad (u,v)\in U,
+	\]
+	and let $q\in U$. By hypothesis, $\vx$ satisfies conditions 1 and 3. Condition 3 tells us that the linear map
+	\[
+		d\vx_q:\RR^2\to\RR^3
+	\]
+	is one-to-one. In other words, one of the Jacobian determinants
+	\[
+		\frac{\partial(x,y)}{\partial(u,v)},\qquad
+		\frac{\partial(y,z)}{\partial(u,v)},\qquad
+		\frac{\partial(z,x)}{\partial(u,v)}
+	\]
+	must be nonzero at $q$. Write $p=\vx(q)$. By \autoref{prop:l09-local-graph}, choose an open neighbourhood $W$ of $p$ in $\RR^3$ and coordinates such that $S\cap W$ is a graph over the $xy$-plane. Let $\pi:\RR^3\to\RR^2$ be the corresponding projection, $\pi(x,y,z)=(x,y)$.
+
+	\textit{Coordinate-choice clarification.} On the graph $z=f(x,y)$, continuity of $\vx$ and the inclusion $\vx(U)\subset S$ imply that, near $q$, its components satisfy $z(u,v)=f(x(u,v),y(u,v))$. Differentiating gives
+	\[
+		dz_q=f_x(\pi(p))\,dx_q+f_y(\pi(p))\,dy_q,
+	\]
+	where $dx_q,dy_q,dz_q$ here are the differentials of the three scalar components of $\vx$. Thus rank $2$ of $d\vx_q$ implies rank $2$ of $d(\pi\circ\vx)_q$, and hence
+	\[
+		\frac{\partial(x,y)}{\partial(u,v)}(q)\ne0.
+	\]
+
+	Apply the inverse function theorem to the differentiable function $\pi\circ\vx:U\subset\RR^2\to\RR^2$. The nonzero Jacobian determinant says that $d(\pi\circ\vx)_q$ is a linear isomorphism. We obtain neighbourhoods $V_1$ of $q$ and $V_2$ of $(\pi\circ\vx)(q)$ in $\RR^2$ such that $\pi\circ\vx$ maps $V_1$ diffeomorphically onto $V_2$.
+
+	Now $\vx:U\to\vx(U)$ is one-to-one, so its inverse $\vx^{-1}:\vx(U)\to U$ is defined. On $\vx(V_1)$, write
+	\begin{equation}
+		\left.\vx^{-1}\right|_{\vx(V_1)}
+		=(\pi\circ\vx)^{-1}\circ
+		\left.\pi\right|_{\vx(V_1)}.
+		\label{eq:l09-local-inverse-continuity}
+	\end{equation}
+	The right-hand side is the composition of two continuous maps, so the restricted inverse is continuous.
+
+	The important point is that $\vx^{-1}$ has domain all of $\vx(U)$, whereas \autoref{eq:l09-local-inverse-continuity} proves continuity only on $\vx(V_1)$. We must show that $\vx(V_1)$ is open in $\vx(U)$.
+
+	Recall that the inverse function theorem gave
+	\begin{equation}
+		(\pi\circ\vx)(V_1)=V_2.
+		\label{eq:l09-projected-neighbourhood}
+	\end{equation}
+	By continuity of $\vx$, take $V_1$ small enough that
+	\begin{equation}
+		\vx(V_1)\subset S\cap W.
+		\label{eq:l09-neighbourhood-in-graph}
+	\end{equation}
+	When shrinking $V_1$, replace $V_2$ by its image under $\pi\circ\vx$ so that \autoref{eq:l09-projected-neighbourhood} is retained.
+
+	We now show that
+	\begin{equation}
+		\vx(V_1)=\vx(U)\cap W\cap\pi^{-1}(V_2).
+		\label{eq:l09-open-image-neighbourhood}
+	\end{equation}
+
+	\textbf{Forward inclusion.}
+	Let $\gamma\in\vx(V_1)$. By \autoref{eq:l09-projected-neighbourhood}, $\pi(\gamma)\in V_2$, so $\gamma\in\pi^{-1}(V_2)$. By \autoref{eq:l09-neighbourhood-in-graph}, $\gamma\in W$. Finally, $V_1\subset U$ gives $\gamma\in\vx(U)$. These three facts imply
+	\[
+		\gamma\in\vx(U)\cap W\cap\pi^{-1}(V_2).
+	\]
+	Therefore,
+	\[
+		\vx(V_1)\subset\vx(U)\cap W\cap\pi^{-1}(V_2).
+	\]
+
+	\textbf{Reverse inclusion.}
+	Now take $s\in\vx(U)\cap W\cap\pi^{-1}(V_2)$. Since $\pi(s)\in V_2$, there exists $r\in V_1$ such that
+	\begin{equation}
+		(\pi\circ\vx)(r)=\pi(s),\qquad\text{that is,}\qquad
+		\pi(\vx(r))=\pi(s).
+		\label{eq:l09-same-projection}
+	\end{equation}
+	Both $s$ and $\vx(r)$ belong to $S\cap W$. Indeed, $s\in W$ and $s\in\vx(U)\subset S$ by our choice of $s$. Also, $r\in V_1$ and \autoref{eq:l09-neighbourhood-in-graph} give $\vx(r)\in S\cap W$.
+
+	By \autoref{eq:l09-same-projection}, $s$ and $\vx(r)$ have the same $x$ and $y$ coordinates. Since both belong to a graph, they must coincide:
+	\[
+		s=\vx(r)\in\vx(V_1).
+	\]
+	Consequently,
+	\[
+		\vx(U)\cap W\cap\pi^{-1}(V_2)\subset\vx(V_1),
+	\]
+	which proves \autoref{eq:l09-open-image-neighbourhood}.
+
+	Finally, both $W$ and $\pi^{-1}(V_2)$ are open in $\RR^3$: $W$ is open by construction, while $V_2$ is open in $\RR^2$ and $\pi$ is continuous. Thus $W\cap\pi^{-1}(V_2)$ is open in $\RR^3$. Equation \eqref{eq:l09-open-image-neighbourhood} expresses $\vx(V_1)\subset\vx(U)$ as the intersection of $\vx(U)$ with this open set. Therefore $\vx(V_1)$ is open in the subspace topology that $\vx(U)$ inherits from $\RR^3$.
+
+	To summarise, we picked an arbitrary point $p=\vx(q)\in\vx(U)$ and constructed an open set $\vx(V_1)\subset\vx(U)$ around $p$ on which the restricted inverse is continuous. Repeating this at every point gives an open cover
+	\[
+		\{\vx(V_1^p)\}_{p\in\vx(U)}
+	\]
+	of $\vx(U)$. This guarantees continuity of $\vx^{-1}$ on all of $\vx(U)$.
+\end{proof}
+
+\begin{remark}
+	Once such a map $\vx$ satisfying all three conditions is found, it acts as a parametrisation of the regular surface $S$ around $p$.
+\end{remark}

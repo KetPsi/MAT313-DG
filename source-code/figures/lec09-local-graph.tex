@@ -1,0 +1,71 @@
+\begin{tikzpicture}[x=0.96cm,y=0.96cm,>=Stealth,line width=0.65pt,font=\small,
+    graphaxis/.style={->,draw=black,line width=0.85pt,
+        preaction={draw=white,line width=2pt}}]
+    \draw[fill=blue!6,draw=blue!50!black] (0.95,3.10)
+        .. controls (0.55,4.10) and (1.30,4.95) .. (2.05,4.80)
+        .. controls (2.85,4.90) and (2.40,4.30) .. (2.95,4.10)
+        .. controls (3.60,3.40) and (2.50,2.80) .. (0.95,3.10);
+    \draw[fill=blue!15,draw=blue!65!black,rotate around={15:(1.83,3.76)}]
+        (1.83,3.76) ellipse (0.48 and 0.36);
+    \node[text=blue!65!black] at (2.13,4.30) {$V_1$};
+    \node[text=blue!50!black] at (1.05,4.82) {$U$};
+    \fill (1.80,3.76) circle (1.5pt) node[left=2pt] {$q$};
+    \draw[graphaxis] (0.50,2.10)--(3.55,2.10) node[right] {$u$};
+    \draw[graphaxis] (0.50,1.98)--(0.50,5.12) node[above] {$v$};
+
+    \draw[->,draw=blue!65!black,line width=0.95pt]
+        (3.65,4.15)--(5.40,4.15) node[midway,above=5pt] {$\vx$};
+
+    % The curved surface S.
+    \draw[fill=teal!8,draw=teal!50!black,line width=0.8pt] (6.30,4.10)
+        .. controls (7.20,4.70) and (7.70,4.80) .. (8.40,4.50)
+        .. controls (9.10,4.20) and (9.70,4.90) .. (10.50,4.70)
+        .. controls (11.00,4.575) and (11.60,4.10) .. (11.80,3.90)
+        --(11.00,3.25)
+        .. controls (10.60,3.50) and (10.10,3.60) .. (9.50,3.40)
+        .. controls (8.90,3.20) and (8.80,3.60) .. (8.10,3.90)
+        .. controls (7.40,4.20) and (6.80,3.95) .. (6.30,4.10);
+    \node[text=teal!50!black] at (11.70,3.52) {$S$};
+
+    % Corresponding neighbourhoods: the lower patch is a vertical
+    % translation of the upper one in this schematic projection.
+    \foreach \a/\b in {9.20/4.15,10.50/4.02} {
+        \draw[draw=black!35,dashed,line width=0.5pt]
+            (\a,\b)--(\a,{\b-3.35});
+    }
+    \draw[fill=orange!20,draw=orange!65!black,line width=0.85pt]
+        (9.20,4.15) .. controls (9.50,4.35) and (9.80,4.48) .. (10.10,4.38)
+        .. controls (10.35,4.30) and (10.45,4.15) .. (10.50,4.02)
+        .. controls (10.18,4.02) and (9.85,3.74) .. (9.45,3.80)
+        .. controls (9.32,3.82) and (9.22,4.00) .. (9.20,4.15);
+    \draw[fill=blue!10,draw=blue!60!black,line width=0.8pt]
+        (9.20,0.80) .. controls (9.50,1.00) and (9.80,1.13) .. (10.10,1.03)
+        .. controls (10.35,0.95) and (10.45,0.80) .. (10.50,0.67)
+        .. controls (10.18,0.67) and (9.85,0.39) .. (9.45,0.45)
+        .. controls (9.32,0.47) and (9.22,0.65) .. (9.20,0.80);
+    \fill (9.80,4.10) circle (1.6pt) node[left=2pt] {$p$};
+    \fill (9.80,0.75) circle (1.6pt);
+    \node[above] at (9.80,1.16) {$\pi(p)$};
+    \draw[draw=black!55,line width=0.4pt] (9.80,1.10)--(9.80,0.79);
+    \node[text=orange!65!black] at (10.30,5.12) {$N=\vx(V_1)$};
+    \draw[draw=orange!65!black,line width=0.55pt]
+        (10.25,4.91)--(10.18,4.36);
+    \node[below,text=blue!60!black] at (10.38,0.36) {$V_2$};
+
+    % Projection down to the xy-plane.
+    \draw[->,draw=black!65,line width=0.75pt] (12.00,3.60)
+        .. controls (12.45,2.80) and (12.45,1.45) .. (11.80,0.80);
+    \node[right] at (12.36,2.16) {$\pi$};
+
+    % The inverse coordinate map returns from V_2 to V_1.
+    \draw[->,draw=blue!60!black,line width=0.75pt] (9.00,0.48)
+        .. controls (7.00,-0.65) and (4.20,0.15) .. (3.85,2.60)
+        .. controls (3.72,3.40) and (3.20,3.65) .. (2.35,3.76);
+    \node[text=blue!60!black] at (5.20,1.35) {$(\pi\circ\vx)^{-1}$};
+
+    % Ambient coordinate axes remain visible above the surface fill.
+    \coordinate (O) at (7.30,1.65);
+    \draw[graphaxis] (O)--(6.45,0.45) node[below left] {$x$};
+    \draw[graphaxis] (O)--(11.75,1.65) node[right] {$y$};
+    \draw[graphaxis] (O)--(7.30,5.34) node[above] {$z$};
+\end{tikzpicture}
