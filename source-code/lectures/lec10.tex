@@ -1,0 +1,59 @@
+\lecture_date{21/12/2026}
+\chapter{Lecture 10}
+\section{A Cone That Is Not a Regular Surface}
+
+\begin{example}[The one-sheeted cone]
+\label{ex:l10-cone}
+The one-sheeted cone $C$, given by
+\begin{equation}
+    z=\sqrt{x^2+y^2},\qquad (x,y)\in\RR^2,
+    \label{eq:l10-cone}
+\end{equation}
+is not a regular surface. Observe that we cannot conclude this merely from the fact that the ``most natural'' parametrisation
+\[
+    (x,y)\longmapsto\bigl(x,y,+\sqrt{x^2+y^2}\bigr)
+\]
+is not differentiable: there could be other parametrisations satisfying the conditions for regularity of a surface.
+\end{example}
+
+\begin{proof}
+To show that this is not the case, we use the first proposition from the last lecture, \autoref{prop:l09-local-graph}. If $C$ were a regular surface, it would be, in a neighbourhood of $(0,0,0)\in C$, the graph of a differentiable function having one of the three forms
+\begin{equation}
+    y=h(x,z),\qquad x=g(y,z),\qquad z=f(x,y).
+    \label{eq:l10-graph-forms}
+\end{equation}
+The first two forms can be discarded by the simple fact that the projections of $C$ onto the $xz$- and $yz$-planes are filled, unbounded wedges, with a two-to-one correspondence in their interiors.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/lec10-cone-projection}
+\caption{Project onto the $yz$-plane: the distinct points $(\varepsilon,0,\varepsilon)$ and $(-\varepsilon,0,\varepsilon)$ have the same image $(0,\varepsilon)$. The image is the filled wedge $z\geq|y|$.}
+\label{fig:l10-cone-projection}
+\end{figure}
+
+For example, for projection onto the $yz$-plane, a pair $(y,z)$ lies in the image precisely when $z\geq|y|$. Indeed, the cone gives
+\begin{equation}
+    x^2=z^2-y^2,\qquad z\geq0.
+    \label{eq:l10-projected-cone}
+\end{equation}
+\begin{samepage}
+There are two choices
+\[
+    x=\pm\sqrt{z^2-y^2}
+\]
+if $z>|y|$. That is, the two distinct points of $C$ corresponding to $x=\sqrt{z^2-y^2}$ and $x=-\sqrt{z^2-y^2}$ have the same projection.
+\end{samepage}
+
+In particular, $(\varepsilon,0,\varepsilon)$ and $(-\varepsilon,0,\varepsilon)$ project to the same point $(0,\varepsilon)$ for every $\varepsilon>0$, however small. To realise $C$ near the vertex $(0,0,0)$ as a graph over the $yz$-plane, we would need a function $x=f(y,z)$. Thus each input $(y,z)$ would have to determine exactly one $x$-value. To include both points $(\varepsilon,0,\varepsilon)$ and $(-\varepsilon,0,\varepsilon)$ in the graph, we would need
+\begin{equation}
+    f(0,\varepsilon)=\varepsilon
+    \qquad\text{and}\qquad
+    f(0,\varepsilon)=-\varepsilon,
+    \label{eq:l10-two-values}
+\end{equation}
+which violates the very definition of a function. The same argument with $x$ and $y$ interchanged rules out a graph over the $xz$-plane.
+
+Now, ruling out the first two forms, let us study the form $z=f(x,y)$. Indeed, in a neighbourhood of the vertex $(0,0,0)$, $C$ is the graph of the function $z=\sqrt{x^2+y^2}$. But this function is not differentiable at the vertex. In other words, $C$ cannot be realised as the graph of a differentiable function of $x$ and $y$.
+
+All three forms in \autoref{eq:l10-graph-forms} have been ruled out. Therefore $C$ is not a regular surface.
+\end{proof}
